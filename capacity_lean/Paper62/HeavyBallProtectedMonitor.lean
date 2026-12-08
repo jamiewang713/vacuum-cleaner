@@ -73,15 +73,12 @@ theorem heavy_ball_protected_monitor.{u,v} :
     exact (le_self_pow₀ d1 (by decide : 2≠0)).trans (long.trans (Real.log_le_log lp ls))
   have ss : 20≤s := by rw [one_mul] at sbig; linarith only [dr,Real.add_one_le_exp (d:ℝ),sbig]
   have sc := clocks (N:=⌈100*(R:ℝ)^2⌉₊) sbig ratio (Nat.le_ceil _)
-  have inside : ball x (2*s+10) ⊆ ball o (4*(R:ℝ)) := by
-    intro y hy; change dist y x<2*s+10 at hy; change dist y o<_
-    linarith only [dist_triangle y x o,center,hy,ratio,ss]
   let g := Real.exp (-G*d)*(Real.exp (-C*(d:ℝ)^4)*ℓ^(-a))
   have gpos : 0<g := by dsimp only [g]; positivity
   have wp : 0≤w := by dsimp only [w]; positivity
   have inv : ENNReal.ofReal g⁻¹*ENNReal.ofReal g=1 := by
     rw [← ENNReal.ofReal_mul (inv_nonneg.mpr gpos.le),inv_mul_cancel₀ gpos.ne',ENNReal.ofReal_one]
-  apply (measure_mono ?_).trans (buffered_monitor_mass_tail poisson hc (by omega) o R π ν x ss inside
+  apply (measure_mono ?_).trans (buffered_monitor_mass_tail poisson hc (by omega) o R π ν x (by linarith only [ss] : 1 ≤ s)
     (Nat.ceil_pos.mpr (show 0<40*s^2/d by positivity)) sc.avoid_lt_half (even_two_mul _) K up wp)
   rintro z ⟨j,l,spend,range,packed,high⟩
   refine ⟨j,l,spend,range,?_,high⟩

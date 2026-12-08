@@ -13,8 +13,8 @@ capacity bound for its realized history controls its entire monitored mass. -/
 theorem buffered_monitor_mass_tail {d : ℕ} {E Ω : Type*} [MeasurableSpace E] [MeasurableSpace Ω]
     {μ : Measure Ω} {cfg : Ω → Configuration d} (hp : UnitPoissonCountLaw μ cfg) (hc : Measurable cfg)
     (hd : 0<d) (o : Space d) (R : ℝ) (π : ProtectedPolicy d (ball o (4*R)) E)
-    (ν : Measure E) [IsProbabilityMeasure ν] (x : Space d) {s : ℝ} (ss : 20≤s)
-    (inside : ball x (2*s+10) ⊆ ball o (4*R)) {m H : ℕ} (mp : 0<m) (mh : m<H/2)
+    (ν : Measure E) [IsProbabilityMeasure ν] (x : Space d) {s : ℝ} (ss : 1≤s)
+    {m H : ℕ} (mp : 0<m) (mh : m<H/2)
     (even : Even H) (K : ℕ) {u w : ℝ} (up : 1≤u) (wp : 0≤w) :
     let L := Real.log (2*s)
     let b := Real.exp (20*d*Real.log (2*d))*m*(1+(K:ℝ)/H+u)*L
@@ -35,7 +35,7 @@ theorem buffered_monitor_mass_tail {d : ℕ} {E Ω : Type*} [MeasurableSpace E] 
   let B := {z : E × Ω | ∃ (n : ℕ) (l : ℝ), l ∈ Icc 0 ((π.queryTrace z.1 (cfg z.2) n).radius:ℝ) ∧
     (Real.exp 1-1)*volume.real (π.partialHistory z.1 (cfg z.2) n l ∩ Q)+u<π.partialCount z.1 (cfg z.2) n l Q}
   have ca : (ν.prod μ) A ≤ ENNReal.ofReal (Real.exp (20*d*Real.log (2*d))*L*Real.exp (-u)) :=
-    buffered_capacity_bound hp hc hd o (4*R) π ν measurableSet_ball x ss inside mp mh even K up
+    buffered_capacity_bound hp hc hd o (4*R) π ν measurableSet_ball x ss mp mh even K up
   have cb : (ν.prod μ) B ≤ ENNReal.ofReal (Real.exp (-u)) :=
     π.regional_discovery_bound hp hc hd measurableSet_ball isBounded_ball ν measurableSet_ball u
   apply (measure_mono (t:=A ∪ B) ?_).trans ((measure_union_le A B).trans ((add_le_add ca cb).trans_eq ?_))

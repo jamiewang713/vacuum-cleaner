@@ -1,7 +1,7 @@
 import Paper62.BufferedGridCharge
 import Paper62.BufferedGridSummation
 
-/-! Proposition 3.2 on the adaptive protected play, simultaneously
+/-! Proposition 3.4(2) on the adaptive protected play, simultaneously
 at every admissible query radius before the spending cutoff. -/
 
 noncomputable section
@@ -16,7 +16,7 @@ variable {d : ℕ} {E Ω : Type*} [MeasurableSpace E] [MeasurableSpace Ω]
 theorem buffered_capacity_bound (hp : UnitPoissonCountLaw μ cfg) (hc : Measurable cfg)
     (hd : 0 < d) (o : Space d) (R : ℝ) (π : ProtectedPolicy d (ball o R) E)
     (ν : Measure E) [IsProbabilityMeasure ν] {U : Set (Space d)} (mU : MeasurableSet U)
-    (x : Space d) {r : ℝ} (hr : 20 ≤ r) (hinside : ball x (2*r+10) ⊆ ball o R)
+    (x : Space d) {r : ℝ} (hr : 1 ≤ r)
     {m H : ℕ} (hm : 0 < m) (hmH : m < H/2) (evenH : Even H) (K : ℕ) {u : ℝ} (hu : 1 ≤ u) :
     let L := Real.log (2*r)
     (ν.prod μ) {v | ∃ (n : ℕ) (l : ℝ), protectedCount (π.queryTrace v.1 (cfg v.2)) n U ≤ K ∧
@@ -25,6 +25,41 @@ theorem buffered_capacity_bound (hp : UnitPoissonCountLaw μ cfg) (hc : Measurab
         bufferedEscapeCapacity μ cfg (ball o R) U x r (π.partialHistory v.1 (cfg v.2) n l) m H} ≤
       ENNReal.ofReal (Real.exp (20*d*Real.log (2*d))*L*Real.exp (-u)) := by
   intro L
+  -- At bounded radii the grid cardinality alone controls the whole sum.
+  by_cases small : r < 4
+  · have hd' : (1:ℝ) ≤ d := by exact_mod_cast hd
+    have hs : Real.sqrt (d:ℝ) ≤ d := by
+      nlinarith [Real.sq_sqrt (Nat.cast_nonneg d),sq_nonneg (Real.sqrt d-1)]
+    have card : ((capacityGrid x r).card:ℝ) ≤ (34*d)^d := by
+      apply (capacityGrid_card_le x (by linarith : 0 ≤ r)).trans
+      have hr0 : 0 ≤ r := by linarith
+      apply pow_le_pow_left₀ (by positivity)
+      nlinarith [mul_le_mul_of_nonneg_left hs (by linarith : 0 ≤ r)]
+    have loglo : 1/2 ≤ L := by
+      have log2 := Real.one_sub_inv_le_log_of_pos (by norm_num : (0:ℝ) < 2)
+      exact le_trans (by linarith : (1:ℝ)/2 ≤ Real.log 2)
+        (Real.log_le_log (by norm_num) (show 2 ≤ 2*r by linarith))
+    have big : (34*(d:ℝ))^d ≤ Real.exp (20*d*Real.log (2*d)) :=
+      (le_mul_of_one_le_left (by positivity) (show 1 ≤ 4000*(d:ℝ)^2 by nlinarith)).trans
+        (buffered_dimension_factor hd)
+    have km : (1:ℝ) ≤ m := by exact_mod_cast hm
+    have a : 2 ≤ 1+(K:ℝ)/H+u := by
+      linarith [div_nonneg (Nat.cast_nonneg (α := ℝ) K) (Nat.cast_nonneg (α := ℝ) H)]
+    have fac : 1 ≤ (1+(K:ℝ)/H+u)*L := by
+      simpa using (show (1:ℝ) ≤ 2*(1/2) by norm_num).trans
+        (mul_le_mul a loglo (by norm_num) (by linarith))
+    apply (measure_mono (t := ∅) ?_).trans (by simp)
+    rintro v ⟨n,l,_,_,bad⟩
+    exfalso
+    apply bad.not_ge
+    apply (buffered_capacity_of_levels hp (ball o R) U x r _ m H 0 (b := 0)
+      (fun j hj => (Nat.not_lt_zero j hj).elim)).trans
+    apply ENNReal.ofReal_le_ofReal
+    simp only [dyadic,pow_zero,one_mul,Nat.cast_zero,mul_zero,add_zero]
+    rw [mul_assoc _ (1+(K:ℝ)/H+u) L]
+    exact (card.trans big).trans ((le_mul_of_one_le_right (Real.exp_pos _).le km).trans
+      (le_mul_of_one_le_right (by positivity) fac))
+  have hr : 4 ≤ r := le_of_not_gt small
   have hL : 1 ≤ L := by
     have h := Real.log_le_log (by norm_num : (0:ℝ) < 4) (show 4 ≤ 2*r by linarith)
     rw [show (4:ℝ)=2*2 by norm_num,Real.log_mul (by norm_num) (by norm_num)] at h
@@ -85,7 +120,7 @@ theorem buffered_capacity_bound (hp : UnitPoissonCountLaw μ cfg) (hc : Measurab
     intro j hj
     have outside : v ∉ bad j := fun h => hout (mem_iUnion.mpr ⟨j,mem_iUnion.mpr ⟨Finset.mem_range.mpr hj,h⟩⟩)
     have next := (protectedCount_succ_le (π.queryTrace v.1 (cfg v.2)) U n).trans (Nat.add_le_add_right hspent 1)
-    exact π.buffered_level_card_le μ cfg hd isBounded_ball U x r hinside m H (dyadic_pos (j+1)) v.1 (cfg v.2) n hl.2
+    exact π.buffered_level_card_le μ cfg hd isBounded_ball U x r hp mU m H (by omega) (dyadic_pos (j+1)) v.1 (cfg v.2) n hl.2
       (le_of_not_gt (fun h => outside ⟨n+1,next,h⟩))
 
 end Capacity.Paper62.ProtectedPolicy

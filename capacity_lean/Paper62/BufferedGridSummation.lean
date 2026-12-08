@@ -10,7 +10,7 @@ open scoped ENNReal Classical
 
 namespace Capacity.Paper62
 
-theorem buffered_dyadic_depth {d : ℕ} (hd : 0 < d) (x : Space d) {r : ℝ} (hr : 20 ≤ r) :
+theorem buffered_dyadic_depth {d : ℕ} (hd : 0 < d) (x : Space d) {r : ℝ} (hr : 4 ≤ r) :
     ∃ J : ℕ, dyadic J * (capacityGrid x r).card ≤ 1 ∧
       (J:ℝ) ≤ 48*(d:ℝ)^2*Real.log (2*r) := by
   let v : ℝ := (capacityGrid x r).card

@@ -2,6 +2,7 @@ import Paper62.FinalObservation
 import Paper62.DimensionDiffusion
 import Paper62.OriginalCloudCoupling
 import Paper62.Coupling
+import Paper62.CouplingWeakLimit
 
 /-! Theorem 1.1 for the given unit-intensity Poisson cloud. -/
 noncomputable section
@@ -19,7 +20,7 @@ theorem original_cloud_strong_approximation :
           ‖greedyPath (cfg z.1).1 0 j-σ • z.2 j‖} ≤ ENNReal.ofReal (C*Real.exp (-c*Real.log (2*(n:ℝ))^2)) := by
   obtain ⟨A,B,H,A1,Bp,hH,induct⟩ := all_scale_return_and_windows.{0,0}
   obtain ⟨D,c,V,Dp,cp,hV,diffuse⟩ := dimension_diffusion_coefficient
-  obtain ⟨P,hP,paste⟩ := final_maximal_tail_on_stream.{0}
+  obtain ⟨P,hP,paste⟩ := horizon_maximal_tail_on_stream.{0}
   let h₁ := min H (min V P)
   have h1 : 0<h₁ := lt_min hH (lt_min hV hP)
   let h := Real.log 1.02/12
@@ -54,15 +55,23 @@ theorem original_cloud_strong_approximation :
   have dt := (unique (NullMeasurableSpace Ω μ) μ.completion cfg' poisson.completion).2
   have power : 2*(1/(1000*((d:ℝ)+D+1)))≤1/4 := by
     rw [mul_one_div]; apply (div_le_iff₀ (by positivity)).mpr; linarith only [Nat.cast_nonneg (α:=ℝ) d,Dp]
-  obtain ⟨M,prob,stream,br,est⟩ := paste poisson.completion hc returns win _ σ power band dt
-  let := prob
+  -- The finite slab estimates use the limiting coefficient before taking the
+  -- subsequence. Only the path laws, not the original cloud space, need be Polish.
   let X (w : (ℕ → NullMeasurableSpace Ω μ) × BrownianTrajectory d) := intervalPath cfg' 0 w.1
   have mX : Measurable X := (measurable_intervalPath hc 0).comp measurable_fst
-  have pathLaw : HasLaw X (poissonGreedyLaw μ cfg 0) M := by
-    have mp : MeasurePreserving (intervalPath cfg' 0) (Measure.infinitePi fun _ : ℕ => μ.completion) (poissonGreedyLaw μ cfg 0) :=
-      ⟨measurable_intervalPath hc 0,(intervalPath_law poisson.completion hc hd 0).trans (congrFun poisson.poissonGreedyLaw_completion 0)⟩
-    exact mp.comp_hasLaw stream
-  obtain ⟨Q,hQ,fstLaw,bm,joint⟩ := realize_coupling_on_poisson_cloud poisson mX pathLaw br
+  have mp : MeasurePreserving (intervalPath cfg' 0) (Measure.infinitePi fun _ : ℕ => μ.completion) (poissonGreedyLaw μ cfg 0) :=
+    ⟨measurable_intervalPath hc 0,(intervalPath_law poisson.completion hc hd 0).trans (congrFun poisson.poissonGreedyLaw_completion 0)⟩
+  obtain ⟨M,prob,pathLaw,br,est⟩ := weak_limit_of_finite_path_couplings
+    (ν:=poissonGreedyLaw μ cfg 0) mX measurable_snd σ
+    (fun n => 10^26*unitVolumeRadius d*(n:ℝ)^(0.48:ℝ))
+    (fun n => ENNReal.ofReal (10^26*Real.exp (-(Real.log (2*n))^2/25600000))) (by
+      intro S
+      obtain ⟨q,hq,stream,brown,finite⟩ := paste poisson.completion hc returns win _ σ power band dt (some S)
+      refine ⟨q,hq,mp.comp_hasLaw stream,brown,?_⟩
+      intro n n₂ nS
+      exact finite n n₂ (by simpa [withinObservation] using nS))
+  let := prob
+  obtain ⟨Q,hQ,fstLaw,bm,joint⟩ := realize_coupling_on_poisson_cloud poisson measurable_fst pathLaw br
   refine ⟨Q,hQ,fstLaw,bm,?_⟩
   intro n n₂
   let r := 10^26*unitVolumeRadius d*(n:ℝ)^(0.48:ℝ)
@@ -73,8 +82,8 @@ theorem original_cloud_strong_approximation :
     exact MeasurableSet.iUnion fun j => MeasurableSet.iUnion fun _ => measurableSet_lt measurable_const
       (((measurable_pi_apply (X:=fun _ : ℕ => Space d) j).comp measurable_snd).sub (((measurable_trajectory_eval (d:=d) j).comp measurable_fst).const_smul σ)).norm
   have law := joint.measure_eq (p:=fun v => v∈bad) mbad
-  change Q _ = M.map (fun w => (w.2,X w)) bad at law
-  rw [Measure.map_apply (measurable_snd.prodMk mX) mbad] at law
+  change Q _ = M.map (fun w => (w.2,w.1)) bad at law
+  rw [Measure.map_apply (measurable_snd.prodMk measurable_fst) mbad] at law
   apply law.le.trans ((est n n₂).trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity))))
   have expBound := mul_le_mul_of_nonneg_right (min_le_right c (1/25600000:ℝ)) (sq_nonneg (Real.log (2*(n:ℝ))))
   dsimp only [c']; linarith only [expBound]

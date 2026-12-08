@@ -30,7 +30,7 @@
 \newcommand{\demon}{\mathrm{demon}}
 \newtheorem*{h1}{Assumption (H1): Transition probabilities}
 \newtheorem*{h2}{Assumption (H2): Demon relaxed times}
-\title{A Brownian coupling for the Poisson greedy walk in high dimension}
+\title{A vacuum cleaner in million dimensions escapes to infinity leaving dust behind}
 \author{}
 \date{}
 \begin{document}
@@ -139,9 +139,9 @@ well-separated boxes, it would have many opportunities to escape from the union 
 Finally, in Section~\ref{sec:infinite}, we prove the convergence of the diffusion coefficient and obtain a coupling with a single Brownian motion by taking a subsequential limit of the couplings obtained in Section~\ref{sec:joins}. This completes
 the proof of Theorem~\ref{th:main}.
 
-\subsection*{Statement on the use of AI}
+\subsection*{Statement on the use of AI and the Lean verification}
 
-The author provided an outline of the proof to OpenAI's ChatGPT and Codex, which were used to help develop the details of the arguments, prepare the manuscript, and formalize the proofs in Lean. The author takes full responsibility for the mathematical correctness of the paper and its formalization.
+Statement on the use of artificial intelligence. The author provided an outline of the proof and used OpenAI’s ChatGPT and Codex to assist in developing the mathematical arguments, preparing the manuscript, and formalizing the proof in Lean 4. The main theorem has been formally verified in Lean, although some intermediate arguments in the formalization differ from those presented in the paper. The author takes full responsibility for the mathematical content of the manuscript.
 
 
 \section{The free walk up to double exponential time}\label{sec:base}
@@ -181,10 +181,10 @@ For all sufficiently large $d$, the following hold.
 \[
  \Pp(|W_t|\le a_dt^{1/4})\le t^{-d/8}.
 \]
-For two independent fresh walks of deterministic lengths $u,v$ with $u+v\le N$,
+For deterministic lengths $u,v$ with $u+v\le N$, let $W^{(u)}$ be the fresh walk started at the origin on the proposal clouds after $u$. Then
 \[
- \Pp\!\left(\max_{0\le j\le n-u}
- |W_{u+v}-W_u-W^{(u)}_v|>n^{2\epsilon}\right)\le Ce^{-c\log^2 n}.
+ \|W_{u+v}-W_u-W^{(u)}_v\|_p\le Ca_dp
+ \qquad(2\le p\le100\log^2(4N)).
 \]
 Moreover,
 \[
@@ -393,7 +393,7 @@ On the common proposals,
  \Pp\bigl(\mathcal R_N,\ W_j=Y_j\text{ for all }j\le N\bigr)
  \ge 1-e^{-\log^8(4N)} .
 \end{equation}
-Moreover, Proposition~\ref{pr:base}(2) hold.
+Moreover, Proposition~\ref{pr:base}(2) holds.
 \end{lemma}
 \begin{proof}
 Before the first reset or loss of sparsity, \eqref{eq:baselens} bounds the previously searched volume in $B(Y_j,1.05a_d)$ by $e^{-cd}$. The unsearched volume is at least $(1.05)^d/2$. Thus
@@ -1115,11 +1115,10 @@ Let $T>N$. Assume \Hone\ and \Htwo\ at all time before $T$. Put $R=\lfloor\sqrt 
 
 \subsection{Concatenation}\label{subsec:concatenation}
 \begin{proposition}\label{pr:join}
-Let $n\le T$, and fix a deterministic cut $0\le u\le n$. Let $W^{(u)}$ be the fresh walk started at the origin on the proposal clouds after $u$. Then
-\begin{equation}
-\label{eq:concatenation1}
-\Pp\!\left(\max_{0\le j\le n-u}
-|W_{u+j}-W_u-W^{(u)}_j|>n^{2\epsilon}\right)\le Ce^{-c\log^2 n}.
+Let $1\le n\le T$ and fix a deterministic cut $0\le u\le n$. Let $W^{(u)}$ be the fresh walk started at the origin on the proposal clouds after $u$. Then
+\begin{equation}\label{eq:concatenation1}
+ \Pp\!\left(\max_{0\le j\le n-u}|W_{u+j}-W_u-W^{(u)}_j|>Ca_d\log^2(2n)+n^{2\epsilon}\right)
+ \le Ce^{-c\log^2 n}.
 \end{equation}
 Moreover, for each fixed $K>0$, if $u\le T$ and $\log u\ge d^{-K}e^{\alpha d}$, then
 \begin{equation}
@@ -1130,17 +1129,24 @@ Moreover, for each fixed $K>0$, if $u\le T$ and $\log u\ge d^{-K}e^{\alpha d}$, 
 \end{proposition}
 
 \begin{proof}
-For $n\le N$ apply Proposition~\ref{pr:base}. Suppose $n>N$ and put
+For $n\le N$, take $p=\max\{2,4\log^2(2n)\}$. Applying Proposition~\ref{pr:base}(2) at each $j\le n-u$, we get
 \[
- b=\lfloor\sqrt n/30\rfloor,\qquad K=\lceil b^\epsilon\rceil.
+ \left\|\max_{0\le j\le n-u}|W_{u+j}-W_u-W^{(u)}_j|\right\|_p
+ \le (n-u+1)^{1/p}Ca_dp\le Ca_d\log^2(2n).
+\]
+Markov's inequality gives \eqref{eq:concatenation1}.
+
+Suppose now that $n>N$. We prove \eqref{eq:concatenation1} with threshold $n^{2\epsilon}$ alone. Put
+\[
+ b=\lfloor\sqrt n/30\rfloor,\qquad L=\lceil b^\epsilon\rceil.
 \]
 We use \Htwo\ at radius $b$, whose index $100b^2$ is strictly less than $n$. We first explain how this gives ordinary-walk landings satisfying $M_j(B(W_j,s))\le s^6$ at \emph{every} radius $s\ge s_0$.
 
-By the gamma law in Section~\ref{sec:walk}, $G_{2n}\le4n$ except with probability $e^{-cn}$. On this event every search radius through $2n$ is at most $a_d(4n)^{1/d}$ by \eqref{eq:gamma}, so every possible window start through time $n$ lies in $B(0,n^2)$. Cover this deterministic ball by at most $(Cn^2/b)^d$ balls $B(c,b)$. For each $c$ the ordinary walk induces an admissible demon in $B(c,4b)$ on the same query clock. Give this demon the exterior Poisson configuration as its seed and take the distance to the nearest remaining exterior point as its cutoff. A miss then places its next center at that point. Since $n+K\le2n<\lceil b^2(\log b)^3\rceil$, every window starting by $n$ fits before the spending time of its covering ball. Summing the \Htwo\ exceptions over the cover costs at most
+By the gamma law in Section~\ref{sec:base}, $G_{2n}\le4n$ except with probability $e^{-cn}$. On this event every search radius through $2n$ is at most $a_d(4n)^{1/d}$ by \eqref{eq:gamma}, so every possible window start through time $n$ lies in $B(0,n^2)$. Cover this deterministic ball by at most $(Cn^2/b)^d$ balls $B(c,b)$. For each $c$ the ordinary walk induces an admissible demon in $B(c,4b)$ on the same query clock. Give this demon the exterior Poisson configuration as its seed and take the distance to the nearest remaining exterior point as its cutoff. A miss then places its next center at that point. Since $n+L\le2n<\lceil b^2(\log b)^3\rceil$, every window starting by $n$ fits before the spending time of its covering ball. Summing the \Htwo\ exceptions over the cover costs at most
 \[
  (Cn^2/b)^d e^{-(\log b)^2}\le e^{-c(\log n)^2}.
 \]
-In each such window the demon supplies more than $K/2$ $b$-relaxed landings in $B(c,2b)$ and bounds every jump by $4\max\{s_0,\lceil b^\delta\rceil\}$. At each of these landings $w$, the full and protected masses in $B(w,s)$ agree for $s_0\le s\le b$, because $B(w,s+1)\subset B(c,4b)$.
+In each such window the demon supplies more than $L/2$ $b$-relaxed landings in $B(c,2b)$ and bounds every jump by $4\max\{s_0,\lceil b^\delta\rceil\}$. At each of these landings $w$, the full and protected masses in $B(w,s)$ agree for $s_0\le s\le b$, because $B(w,s+1)\subset B(c,4b)$.
 
 For $s>b$ a single bound on the whole history suffices. If $\rho_i$ is the radius of the $i$-th search, its ball has volume $v_d\rho_i^d\le G_{2n}\le4n$. Enlarging each search ball by one and counting all discoveries gives, for $j\le2n$,
 \[
@@ -1149,7 +1155,7 @@ For $s>b$ a single bound on the whole history suffices. If $\rho_i$ is the radiu
  \le 2n\,2^{d-1}(4n+v_d)+2n
  \le b^6 .
 \]
-The last inequality uses $b\asymp\sqrt n$ and $n>N$. Thus $M_j(B(w,s))\le b^6\le s^6$ for every $s>b$. Below, a relaxed time of an ordinary walk means a time satisfying the mass tests at all radii $s\ge s_0$. Applying the window estimate to $W$ and to the fresh walk $W^{(u)}$ and taking a union bound gives the jump bound and more than $K/2$ relaxed times per window for both walks, except with probability $Ce^{-c(\log n)^2}$.
+The last inequality uses $b\asymp\sqrt n$ and $n>N$. Thus $M_j(B(w,s))\le b^6\le s^6$ for every $s>b$. Below, a relaxed time of an ordinary walk means a time satisfying the mass tests at all radii $s\ge s_0$. Applying the window estimate to $W$ and to the fresh walk $W^{(u)}$ and taking a union bound gives the jump bound and more than $L/2$ relaxed times per window for both walks, except with probability $Ce^{-c(\log n)^2}$.
 
 For $j\le u$ put $\widetilde W_j=W_j$, and for $j>u$ put $\widetilde W_j=W_u+W^{(u)}_{j-u}$. Let $\mathcal F_j$ be the filtration generated by the first $j$ proposal clouds. Set $\zeta_0=u$. For $i\ge1$, define stopping times
 \[
@@ -1169,16 +1175,11 @@ Consequently, if $M=\#\{i\ge1:\zeta_i\le n\}$, then $\Pp(M\ge q)\le4^{-q}$.
 Between $\eta_i$ and $\zeta_i-1$ the two walks have identical increments. On the event that both walks satisfy the window and jump bounds, this gives
 \[
 \max_{j\le n}|W_j-\widetilde W_j|
-\le C\max\{s_0,n^{\delta/2}\}\bigl((M+1)K+M\bigr).
+\le C\max\{s_0,n^{\delta/2}\}\bigl((M+1)L+M\bigr).
 \]
-Take $q=\lceil C\log^2 n\rceil$. On $M<q$, the right-hand side is at most $n^{2\epsilon}$, and we proved \eqref{eq:concatenation1}.
+Take $q=\lceil C\log^2 n\rceil$. On $\{M<q\}$ the right-hand side is at most $n^{2\epsilon}$, which proves the stronger estimate for $n>N$.
 
-For \eqref{eq:concatenation2}, apply the \eqref{eq:concatenation1} for $n_i=\min\{2^iu,T\}$, $i\ge1$, stopping when $n_i=T$. For $n_i\le N$, Lemma~\ref{le:basetransfer} with $p=4\log^2(2n_i)$ gives
-\[
-\left\|\max_{j\le n_i-u}|W_{u+j}-W_u-W^{(u)}_j|\right\|_p
-\le(n_i+1)^{1/p}Ca_dp\le Ca_d\log^2(2n_i).
-\]
-The lower bound on $\log u$ absorbs this cost into $n_i^{2\epsilon}$. At the first horizon covering $u+j$, we have $n_i\le2(u+j)$. Summing the exceptional probabilities gives $Ce^{-c\log^2 u}$.
+For \eqref{eq:concatenation2}, apply \eqref{eq:concatenation1} at the horizons $n_i=\min\{2^iu,T\}$, $i\ge1$, stopping when $n_i=T$. Since $\log u\ge d^{-K}e^{\alpha d}$, we have $Ca_d\log^2(2x)\le x^{2\epsilon}$ uniformly for $x\ge u$ in sufficiently large dimension. At the first horizon covering $u+j$ we have $n_i\le2(u+j)$, so the error is at most $2n_i^{2\epsilon}\le2(u+j)^{3\epsilon}$. Summing the exceptional probabilities gives $Ce^{-c\log^2 u}$.
 \end{proof}
 
 
@@ -1192,11 +1193,14 @@ Let $M$ be the largest power of two at most $T$, and put
 \begin{lemma}[Brownian coupling]\label{le:test}
 We have $\sigma\in[0.1,0.4]$, and the following hold.
 \begin{enumerate}
-\item For every $n\leq T$, there is a coupling of the original proposals and a standard Brownian motion $B$ such that
-\begin{equation}
-\label{it:testfixed} 
-\Pp\!\left(\max_{j\le n}|W_j-\sigma B_j|>n^{0.46}\right)
-\le Ce^{-c\log^2 n}.
+\item For every $1\le n\le T$, there is a coupling of the original proposals and a standard Brownian motion $B$ such that
+\begin{equation}\label{it:testfixed}
+ \Pp\!\left(\max_{j\le n}|W_j-\sigma B_j|>
+ \begin{cases}
+ Ca_dn^{1/3}\log^6(2n),& n<d^4,\\
+ n^{0.46},& n\ge d^4
+ \end{cases}
+ \right)\le Ce^{-c\log^2(2n)}.
 \end{equation}
 \item For every $2S<T$, there is one coupling through $S$ of a fresh walk and a standard Brownian motion $B$ such that, for each fixed $K>0$ and every $2\le u\le S$ with $\log u\ge d^{-K}e^{\alpha d}$,
 \begin{equation}
@@ -1213,7 +1217,7 @@ Since $W_m$ and $W^{(m)}_m$ are independent and centered,
  \sqrt{2m}\,|\beta_{2m}-\beta_m|
  \le\|W_{2m}-W_m-W^{(m)}_m\|_2 \qquad(2m\le T).
 \end{equation}
-Sum over dyadic $m$, using Lemma~\ref{le:basetransfer} through $N$, we have
+For $2m\le N$, Proposition~\ref{pr:base}(2) bounds the right-hand side by $Ca_d$. For $2m>N$, the proof of Proposition~\ref{pr:join} gives the threshold $(2m)^{2\epsilon}$ alone. By H\"older's inequality and \eqref{eq:gamma}, the contribution of the exceptional event to the $L^2$ norm is at most $Ca_dm(2m+4)^{1/d}e^{-c\log^2(2m)}$. Thus the right-hand side is at most $Cm^{2\epsilon}$ in this range. Summing \eqref{eq:beta} over dyadic $m$ gives
 \[
  \begin{aligned}
  |\beta_M-\beta_b|&\le C(a_d+b^{2\epsilon})b^{-1/2}
@@ -1226,7 +1230,14 @@ Proposition~\ref{pr:base} now gives $\sigma\in[0.1,0.4]$. For arbitrary $m\le T$
  \E|W_m|^2\le Cdm\qquad(m\le T).
 \]
 
-Now we prove \eqref{it:testfixed}. If $n\leq N$ we conclude by Lemma \ref{le:basehorizon}. Fix $N<n\le T$, and put
+For $n\le N$, use the single coupling of Lemma~\ref{le:basehorizon} through $N$. Except with probability $Ce^{-c\log^2(2n)}$, the Brownian maximal inequality gives
+\[
+ \max_{j\le n}\left|\frac{\beta_N}{\sqrt d}B_j-\sigma B_j\right|
+ \le CN^{2\epsilon-1/2}\sqrt n\,\log(2n)\le Cn^{2\epsilon}\log(2n).
+\]
+This is absorbed by the error $Ca_dn^{1/3}\log^6(2n)$ of Lemma~\ref{le:basehorizon}. The case $n=1$ follows by increasing $C$. For $n\ge d^4$ we have $a_d\le C\sqrt d\le Cn^{1/8}$, and $1/8+1/3<0.46$. Thus the whole error is at most $n^{0.46}$ for $d^4\le n\le N$, proving \eqref{it:testfixed} through $N$.
+
+Fix $N<n\le T$ and put
 \[
  b=2^{\lfloor(3/4)\log_2 n\rfloor},\qquad
  k=\lfloor n/b\rfloor,\qquad h=2^{\lfloor(\log_2 n)/16\rfloor}.
@@ -1236,15 +1247,24 @@ We first claim that a fresh block of length $b$ satisfies
  \Pp\!\left(\max_{j\le b}|W_j|>Cd^2\sqrt b\,\log^3(2n)\right)
  \le Ce^{-c\log^2 n}.
 \end{equation}
-Bisect the block down to intervals of length $h$ and get $V^{(h)}_j$. By Proposition~\ref{pr:join} and Hoeffding's inequality, with probability at least $1-Ce^{-c\log^2 n}$
+For each dyadic $m$ between $h$ and $b$, let $V^{(m)}$ concatenate fresh walks of length $m$ on the corresponding proposal clouds, so that $V^{(b)}=W$ through time $b$. For $2h\le m\le b$, the discrepancy within each block when passing from $m$ to $m/2$ is the join error at its midpoint. Since $n>N$, we have $\log m\ge c\log n$ and
 \[
-\max_{j\leq n}|W_j-V^{(h)}_j| \leq C d^2 \sqrt{b}\log (2n).
+ Ca_d\log^2(2m)+m^{2\epsilon}\le\sqrt h.
 \]
-For $V^{(h)}$, by Bernstein;s inequality, with probability at least $1-Ce^{-c\log^2 n}$
+By Proposition~\ref{pr:join} and a union bound, all these discrepancies are at most $\sqrt h$ except with probability $Ce^{-c\log^2 n}$. At each level the endpoint discrepancies are independent and symmetric. Set each of them to zero when its norm exceeds $\sqrt h$. Applying Hoeffding's inequality to each coordinate and taking a union bound over levels and prefixes, we get
 \[
-\max_{j\leq n}|V^{(h)}_j| \leq  Cd\sqrt b\,\log(2n)+C\sqrt d\,a_dh^2\log^2(2n),
+ \max_{j\le b}|V^{(m)}_j-V^{(m/2)}_j|
+ \le C\sqrt{dbh/m}\,\log(2n)+\sqrt h
 \]
-combining these two inequalities, we get \eqref{eq:blockmax}.
+simultaneously for $2h\le m\le b$, with the same exceptional probability. The last term accounts for the unfinished block. Summing over levels gives
+\[
+ \max_{j\le b}|W_j-V^{(h)}_j|\le C\sqrt{db}\,\log(2n).
+\]
+For each fresh block of length $h$, set its path to zero if its maximum exceeds $2a_dh^2$. By \eqref{eq:gamma} this changes some block with probability at most $C(b/h)e^{-ch}$. The truncated endpoints are centered by symmetry and have second moment at most $Cdh$. Bernstein's inequality applied coordinatewise to their partial sums, together with the bound on the unfinished block, gives
+\[
+ \max_{j\le b}|V^{(h)}_j|\le Cd\sqrt b\,\log(2n)+C\sqrt d\,a_dh^2\log^2(2n)
+\]
+except with probability $Ce^{-c\log^2 n}$. Since $h^2\le\sqrt b$, this proves \eqref{eq:blockmax}.
 Let $X_i$ be the fresh endpoint of the $i$th full block. Set
 \[
  D=Cd^2\sqrt b\,\log^3(2n),\qquad
@@ -1262,16 +1282,32 @@ Apply Lemma~\ref{le:radialcoupling} to the independent rotation-invariant vector
       -\frac{\widehat\beta_b}{\sqrt d}B_{\ell b}\right|
  \le Ck^{1/4}p^{3/2}D\le Cd^2\log^6(2n)\,n^{7/16}.
 \]
-At each block start $ib<n$, Proposition~\ref{pr:join} gives
+Extend this coupling to the original proposals by conditioning on the truncated endpoints. At each block start $ib<n$, apply Proposition~\ref{pr:join} with horizon $n$. Since $n>N$, its proof gives
 \[
- \max_{j\le\min\{b,n-ib\}}
- |W_{ib+j}-W_{ib}-W^{(ib)}_j|\le n^{2\epsilon}
+ \max_{j\le\min\{b,n-ib\}}|W_{ib+j}-W_{ib}-W^{(ib)}_j|\le n^{2\epsilon}
 \]
-Therefore, we conclude \eqref{it:testfixed}.
+simultaneously at all block starts except with probability $Ce^{-c\log^2 n}$. The accumulated error is at most $(k+1)n^{2\epsilon}$. By \eqref{eq:blockmax} and the Brownian maximal inequality, the oscillations of the fresh walks and of $\sigma B$ within the blocks, including the last incomplete block, are at most $CD$ with the same exceptional probability. Replacing $\widehat\beta_b$ by $\beta_M$ at the block endpoints costs at most
+\[
+ C\left(n^{-2}+\frac{a_d+b^{2\epsilon}}{\sqrt b}\right)\sqrt n\,\log(2n).
+\]
+Together with the coupling error at the block endpoints, these errors sum to $o(n^{0.46})$, proving \eqref{it:testfixed}.
 
-\smallskip
-For \eqref{it:testuniform},
-On $[0,N]$ take the coupling of Lemma~\ref{le:basehorizon}. On the successive intervals $[m,2m]$, $m=N,2N,\ldots$, take independent couplings of fresh walks of length $m$, using \eqref{it:testfixed}. Using a union bound over dyadic scales and we may finish the proof.
+For \eqref{it:testuniform}, use the coupling through $N$ constructed above. On each interval $[m,2m]$ with $m=N,2N,\ldots$ and $m<S$, take an independent copy of the coupling in \eqref{it:testfixed} for a fresh walk of length $m$. Concatenate the Brownian increments. Since $2m<T$, Proposition~\ref{pr:join} at the cut $m$ and \eqref{it:testfixed} give
+\[
+ \max_{j\le m}|W_{m+j}-W_m-\sigma(B_{m+j}-B_m)|\le Cm^{0.46}
+\]
+except with probability $Ce^{-c\log^2 m}$.
+
+Fix $d^4\le n\le S$. For $n\le N$ the required prefix estimate follows from the base coupling. For $n>N$, let $q$ be the least member of $N,2N,\ldots$ with $q\ge n^{1/3}$. If $q=N$, use the base estimate through $N$. Otherwise $q<2n^{1/3}$, and \eqref{eq:gamma} with $p=4\log^2(2n)$ and the Brownian maximal inequality bound the error through $q$ by
+\[
+ Ca_dq(q+p)^{1/d}+C\sqrt{dq}\log(2n)\le Cn^{0.46}
+\]
+except with probability $Ce^{-c\log^2 n}$. Summing the errors over the remaining intervals starting at $q,2q,\ldots$ and using $\log q\ge(\log n)/3$, we obtain on this one coupling
+\[
+ \Pp\!\left(\max_{j\le n}|W_j-\sigma B_j|>Cn^{0.46}\right)\le Ce^{-c\log^2 n}
+ \qquad(d^4\le n\le S).
+\]
+For each fixed $K>0$, the lower bound on $\log u$ implies $u\ge d^4$. Applying the last estimate at $u,2u,4u,\ldots$, with the last horizon capped at $S$, and summing the exceptional probabilities proves \eqref{it:testuniform}.
 \end{proof}
 
 \begin{corollary}\label{cor:currentreturn}
@@ -1337,13 +1373,17 @@ We first show that, for an absolute $q>0$,
 \begin{equation}\label{eq:entrancestart}
  \Pp^*(S_0)\ge q.
 \end{equation}
-Through $t_0$ steps, \eqref{eq:baselens} give agreement of the two walks with probability at least $1-O(b_0^4e^{-cd})$. Couple $Z-w$ to $\sigma B$ by Lemma~\ref{le:basehorizon}. Its error through $t_0$ is at most
+Through $t_0$ steps, \eqref{eq:baselens} gives agreement of the two walks with probability at least $1-O(b_0^4e^{-cd})$. Couple $Z-w$ to $\sigma B$ by the base coupling in the proof of Lemma~\ref{le:test}, including the change from $\beta_N$ to $\beta_M$. Its error through $t_0$ is at most
 \[
  C a_d b_0^{2/3}\log^6(2t_0)=o(d^4)
 \]
 with probability at least $1-Ce^{-c\log^2 b_0}$. \eqref{eq:entrancestart} then holds by simple Brownian estimates.
 
-Now fix $i<k$, and put $b=b_i$, $u=t_i$, and $v=t_{i+1}-t_i=3b^2$. At the cut $u$ of the fresh walk $Z$, we apply \eqref{eq:concatenation1}. Couple the fresh block by by \eqref{it:testfixed} otherwise. This gives a Brownian motion independent of the proposals through $u$ on the clock of $Z$, with
+Now fix $i<k$ and put $b=b_i$, $u=t_i$ and $v=t_{i+1}-t_i=3b^2$. Apply \eqref{eq:concatenation1} to $Z$ at the cut $u$ with horizon $4b^2$. Couple the fresh block of length $v$ by \eqref{it:testfixed}, independently of the proposals through $u$. Since $b\ge32d^4$, the total error satisfies
+\[
+ Ca_d\log^2(8b^2)+(4b^2)^{2\epsilon}+(3b^2)^{0.46}=o(b).
+\]
+Thus the Brownian motion on this block satisfies
 \begin{equation}\label{eq:entrancecoupling}
  \Pp^*\!\left(\max_{j\le v}|Z_{u+j}-Z_u-\sigma B_j|>b/8\right)
  \le Ce^{-c\log^2 b}.
@@ -1422,19 +1462,19 @@ We next use Lemma~\ref{le:latevisits} to exclude late visits to $A$. For $q=2^i(
 \]
 Applying Lemma~\ref{le:latevisits} with $L=\sqrt q$ bounds the probability of a visit on this interval by $Cq^{-9}$. Summing over $i$, we get that with probability at least $1-o(e^{-Bd})$ $\theta\le t_*$, $\dist(V_k,A)>5+e_k$ for $t_*<k\le S$.
 
-We also need to know where the last visit occurs. Apply \eqref{eq:concatenation1} to the first step after each deterministic cut $i-1$, $1\le i\le t^*+1$. Since $(n')^{2\epsilon}=o(\sqrt\ell)$, the first-jump law gives
+We also need to know where the last visit occurs. Put $n'=t_*+1$ and apply \eqref{eq:concatenation1} with horizon $n'$ to the first step after each deterministic cut $i-1$, $1\le i\le n'$. Since $n'\le s^2$ and $\sqrt\ell=s^{50\epsilon}$, \eqref{eq:room} gives $Ca_d\log^2(2n')+(n')^{2\epsilon}=o(\sqrt\ell)$. The first-jump law and a union bound give
 \[
- \Pp_v\!\left(\max_{1\le i\le t^*+1}|V_i-V_{i-1}|>\sqrt\ell\right)
- \le C(t^*+1)e^{-c(\log t^*)^2}
- +(t^*+1)\exp\!\left[-\left(\frac{\sqrt\ell}{2a_d}\right)^d\right]
+ \Pp_v\!\left(\max_{1\le i\le n'}|V_i-V_{i-1}|>\sqrt\ell\right)
+ \le Cn'e^{-c(\log n')^2}
+ +n'\exp\!\left[-\left(\frac{\sqrt\ell}{2a_d}\right)^d\right]
  =o(e^{-Bd}).
 \]
-On the complementary event, since $v\in A^{+1}$, we have $\theta\ge q_0$. Since $V_{\theta+1}\notin A^{+\ell}$, the exit jump gives $\ell-\sqrt\ell<\dist(V_\theta,A)\le\ell$. In particular,
+Put $q_0=\lfloor\ell^{1/4}\rfloor$. On the complementary event, $\dist(V_j,A)\le1+q_0\sqrt\ell\le\ell$ for $j\le q_0$, so $\theta\ge q_0$. On the event that $\theta\le t_*$, the exit jump from $V_\theta$ to $V_{\theta+1}\notin A^{+\ell}$ gives $\ell-\sqrt\ell<\dist(V_\theta,A)\le\ell$. In particular,
 \begin{equation}\label{eq:heavylastdistance}
  q_0\le\theta\le t_*,\qquad
  V_\theta\in\mathcal S:=\{y\in B(x,3s/2):\ell/2\le\dist(y,A)\le\ell\}.
 \end{equation}
-For $\theta<k\le t_*$, the definition of $\theta$ gives $\dist(V_k,A)>\ell>5+e_{k-\theta}$. Let $D$ be the event that $V$ satisfies \eqref{eq:heavywalkroute} and \eqref{eq:heavylastdistance}. We have proved $\Pp_v(D)\ge g$ with $g\ge e^{-Cd}$ uniformly in $v\in E$. Hence
+For $\theta<k\le t_*$, the definition of $\theta$ gives $\dist(V_k,A)>\ell>5+e_{k-\theta}$. Let $D$ be the event that $V$ satisfies \eqref{eq:heavywalkroute}, \eqref{eq:heavylastdistance} and $\dist(V_k,A)>5+e_k$ for $t_*<k\le S$. We have proved $\Pp_v(D)\ge g$ with $g\ge e^{-Cd}$ uniformly in $v\in E$. Hence
 \begin{equation}\label{eq:heavysourceroute}
  g|E|\le\sum_{t=q_0}^{t_*}\int_E\Pp_v(D,\theta=t)\,dv .
 \end{equation}
@@ -1451,21 +1491,21 @@ Write $p(z)=\Pp_z\bigl(\hat\Omega_{z,R}(A,B(x,3s))\bigr)$ for its escape probabi
 
 Fix a deterministic $t\in[q_0,t_*]$ and run $V$ through $t$. On $\{y=V_t\in\mathcal S\}$, start a second walk $Z$ at $z(y)$. Give it independent proposals for its first $n_y=\lceil\rho(y)^2\rceil$ steps, then use the same future proposals for $V$ and $Z$. Conditional on the source prefix, $z(y)$ and $n_y$ are fixed and $Z$ has the law of a fresh walk from $z(y)$.
 
-By Lemma~\ref{le:entrance}, with probability at least $e^{-Cd^4}\ell^{-a_*}$, the first $n_y$ endpoints of $Z$ stay in $B(y,\rho(y)-6)$, their search balls lie in $B(o,4R)^{-5}$, and $Z_{n_y}\in B(y,\rho(y)/3)$. Call this entrance event $\mathcal E$. Indeed, $\ell/2\le\rho(y)\le\ell$, \eqref{eq:room} gives the logarithmic lower bound in the lemma, and $|x-o|\le3R$, $s\le R/1000$ give the required outer clearance. 
+By Lemma~\ref{le:entrance}, with probability at least $p_0=e^{-Cd^4}\ell^{-a_*}$, the first $n_y$ endpoints of $Z$ stay in $B(y,\rho(y)-6)$, their search balls lie in $B(o,4R)^{-5}$, and $Z_{n_y}\in B(y,\rho(y)/3)$. Call this entrance event $\mathcal E$. Indeed, $\ell/2\le\rho(y)\le\ell$, \eqref{eq:room} gives the logarithmic lower bound in the lemma, and $|x-o|\le3R$, $s\le R/1000$ give the required outer clearance. 
 
-The positions $Z_{n_y}$ and $y$ differ by at most $\ell/3$. Apply \eqref{eq:concatenation2} to $V$ at the deterministic cut $t$, and to $Z$ at the cut $n_y$, with probability at least $1- Ce^{-c(\log\ell)^2}$,
+By \eqref{eq:room}, $\log t\ge\log q_0\ge(\log\ell)/5\ge d^{-6}e^{\alpha d}$, and the same lower bound holds for $\log n_y$. Apply \eqref{eq:concatenation2} to $V$ at the deterministic cut $t$ and, conditionally on the source prefix, to $Z$ at the cut $n_y$. The fresh walks after these cuts use the same proposals. Since $|Z_{n_y}-y|\le\ell/3$ on $\mathcal E$, outside an exceptional event of probability at most $Ce^{-c(\log\ell)^2}$ we have on $\mathcal E$
 \begin{equation}\label{eq:heavygridcomparison}
  \begin{aligned}
  |V_{t+j}-Z_{n_y+j}|
  \le\ell/3+2(t+j)^{3\epsilon}+2(n_y+j)^{3\epsilon}\le e_j\qquad(0\le j\le H-n_y).
  \end{aligned}
 \end{equation}
-We call the event in \eqref{eq:heavygridcomparison} $\mathcal E'$.
-On the event $\mathcal E\cap\mathcal E'\cap \{D,\theta=t\}\cap\{V_t=y\}$, it is easy to chack that $\hat \Omega_{z,R}(A,B(x,3s))$ holds.
-We obtain
+By \eqref{eq:gamma}, except with probability $e^{-cH}$, every jump of $Z$ through $H$ is at most $a_d(2H)^{1/d}<R/4$. Write $\eta=Ce^{-c(\log\ell)^2}$ for an upper bound on the total exceptional probability.
+On $\mathcal E\cap D\cap\{\theta=t\}$ outside these exceptions, \eqref{eq:heavygridcomparison} and the clearance after $\theta$ keep the subsequent landings of $Z$ outside $A^{+5}$. The route bounds keep their search centers in $B(o,7R/2)$, so the jump bound gives the required clearance for the search balls. Since $n_y\le\min\{m/2,H/10\}$ and $e_j\le e_{t+j}$, the last two bounds in \eqref{eq:heavywalkroute} give the remaining conditions of $\hat\Omega_{z(y),R}(A,B(x,3s))$.
+Given the source prefix, $\mathcal E$ uses only independent proposals and is independent of the future of $V$. Integrating over the prefix gives
 \begin{equation}\label{eq:heavyfixedcut}
  p_0\,\Pp_v(D,\theta=t)
- \le \int_{\mathcal S}p(z(y))\,\Pp_v(V_t\in dy)+Ce^{-c(\log\ell)^2}.
+ \le \int_{\mathcal S}p(z(y))\,\Pp_v(V_t\in dy)+\eta.
 \end{equation}
 It remains to count how much volume is assigned to each $z$. If $\mathcal S_z=\{y\in\mathcal S:z(y)=z\}$, then $\mathcal S_z\subset\overline B(z,\ell+1/4)$. By translation invariance,
 \[
@@ -1813,13 +1853,12 @@ For dyadic $T\ge N$ put $\sigma_T=\beta_T/\sqrt d$. It follows from the proof of
 \]
 which proves \eqref{eq:cal}.
 	
-We now apply Lemma~\ref{le:test}. By \eqref{it:testuniform}, there is one coupling of $W$ and a standard Brownian motion $B$ such that for every $2\le n\le T/4$,
+For dyadic $T>N$, take the single coupling constructed in the proof of Lemma~\ref{le:test} with $S=T/4$. For $n\le N$ the base error, including the change of coefficient, is at most $Ca_dn^{1/3}\log^6(2n)\le Ca_dn^{0.48}$. For $N<n\le T/4$ the prefix estimate gives an error at most $Cn^{0.46}$. Thus for every $2\le n\le T/4$,
 \[
 \Pp\left(\max_{j\le n}|W_j-\sigma_T B_j|>Ca_dn^{0.48}\right)
 \le Ce^{-c\log^2(2n)}.
 \]
-Here for $n\le N$ we used Lemma~\ref{le:basehorizon}, as in the proof of Lemma~\ref{le:test}, and $|\beta_T-\beta_N|\le CN^{2\epsilon-1/2}$. By tightness of the Brownian law, taking a subsequential weak limit as $T\to\infty$ and using
-$\sigma_T\to\sigma_d$ gives \eqref{eq:main} by the Portmanteau theorem.
+Both marginals are fixed, so the joint laws are tight. Taking a subsequential weak limit as $T\to\infty$ and using $\sigma_T\to\sigma_d$ gives \eqref{eq:main} by the Portmanteau theorem.
 \end{proof}
 
 

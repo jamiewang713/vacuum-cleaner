@@ -68,9 +68,29 @@ private theorem partial_ball_witness (π : ProtectedPolicy d D E) (e : E) (q : C
     exact Or.inl (mem_iUnion.mpr ⟨i,by rwa [history_apply_trace]⟩)
   · exact ballCase n le_rfl l h.2 subset_union_right
 
+/-- A grid point with positive escape probability already has the collar
+needed for the volume charge, even when the test ball crosses the boundary. -/
+theorem buffered_escape_interior {μ : Measure Ω} {cfg : Ω → Configuration d}
+    (law : UnitPoissonCountLaw μ cfg) {U Q F : Set (Space d)} (mU : MeasurableSet U)
+    {m H : ℕ} (hH : 0 < H) {z : Space d} (hz : z ∈ cthickening 1 F)
+    (prob : 0 < bufferedEscapeProbability μ cfg D U Q F m H z) : ball z 4 ⊆ D := by
+  unfold bufferedEscapeProbability poissonGreedyLaw at prob
+  rw [Measure.map_apply_of_aemeasurable (law.greedyPath_aemeasurable z)
+    (measurableSet_bufferedEscapeEvent D mU Q F m H)] at prob
+  obtain ⟨ω,hw⟩ := nonempty_of_measure_ne_zero prob.ne'
+  change greedyPath (cfg ω).1 z ∈ bufferedEscapeEvent D U Q F m H at hw
+  obtain ⟨out,inside⟩ := hw.1 0 hH
+  have ne : z ≠ greedyPath (cfg ω).1 z (0+1) := fun he =>
+    out (he ▸ cthickening_mono (by norm_num : (1:ℝ) ≤ 5) F hz : greedyPath (cfg ω).1 z (0+1) ∈ cthickening 5 F)
+  have clear : z ∉ cthickening 5 Dᶜ := (inside (mem_ball_self (dist_pos.mpr ne))).2
+  intro w near
+  by_contra outside
+  apply clear
+  exact mem_cthickening_of_dist_le z w 5 _ outside (by rw [dist_comm]; linarith [mem_ball.mp near])
+
 theorem buffered_level_grid_charge (μ : Measure Ω) (cfg : Ω → Configuration d) (hd : 0 < d)
     (π : ProtectedPolicy d D E) (hb : Bornology.IsBounded D) (U : Set (Space d)) (x : Space d) (r : ℝ)
-    (hinside : ball x (2*r+10) ⊆ D) (m H : ℕ) (p : ℝ≥0∞) (e : E) (q : Configuration d)
+    (law : UnitPoissonCountLaw μ cfg) (mU : MeasurableSet U) (m H : ℕ) (hH : 0 < H) (p : ℝ≥0∞) (pos : 0 < p) (e : E) (q : Configuration d)
     (n : ℕ) {l : ℝ} (hl : l ≤ (π.queryTrace e q n).radius) :
     let F := π.partialHistory e q n l
     let S := bufferedLevelGrid μ cfg D U x r F m H p
@@ -85,9 +105,8 @@ theorem buffered_level_grid_charge (μ : Measure Ω) (cfg : Ω → Configuration
     intro w hw
     obtain ⟨k,hk⟩ := mem_iUnion.mp hw
     obtain ⟨hk,hw⟩ := mem_iUnion.mp hk
-    have hz := (mem_capacityGrid hd x r k).mp (Finset.mem_filter.mp hk).1
-    apply hinside
-    exact (dist_triangle w (capacityGridPoint k) x).trans_lt (by linarith [mem_ball.mp hw,mem_ball.mp hz])
+    obtain ⟨hz,prob⟩ := (Finset.mem_filter.mp hk).2
+    exact buffered_escape_interior law mU hH hz (pos.trans_le prob) hw
   have active (k : ℕ) (s : ℝ)
       (hF : prospectiveSweep D (π.history e q k) (π.queryTrace e q k).center s ⊆ F) :
       Y ∩ closedBall (π.queryTrace e q k).center s ⊆ mark k (e,π.history e q k) := by
@@ -147,7 +166,7 @@ theorem buffered_level_grid_charge (μ : Measure Ω) (cfg : Ω → Configuration
 
 theorem buffered_level_card_le (μ : Measure Ω) (cfg : Ω → Configuration d) (hd : 0 < d)
     (π : ProtectedPolicy d D E) (hb : Bornology.IsBounded D) (U : Set (Space d)) (x : Space d) (r : ℝ)
-    (hinside : ball x (2*r+10) ⊆ D) (m H : ℕ) {p : ℝ} (hp : 0 < p) (e : E) (q : Configuration d)
+    (law : UnitPoissonCountLaw μ cfg) (mU : MeasurableSet U) (m H : ℕ) (hH : 0 < H) {p : ℝ} (hp : 0 < p) (e : E) (q : Configuration d)
     (n : ℕ) {l : ℝ} (hl : l ≤ (π.queryTrace e q n).radius) {b : ℝ}
     (bound : let mark : QueryMark d E := fun k s => bufferedActive μ cfg D U x r m H (ENNReal.ofReal p) s.2 (π.action k s).1
              let T := markedTotals D mark (n+1) (e,π.history e q (n+1))
@@ -170,7 +189,7 @@ theorem buffered_level_card_le (μ : Measure Ω) (cfg : Ω → Configuration d) 
   change p*(1+T.2+T.1) ≤ b at bound
   have hV : 0 ≤ T.1 := markedTotals_volume_nonneg ..
   have ch : (S.card:ℝ)*(1/a)^d ≤ (1+16*Real.sqrt d)^d*(1+T.2+T.1) :=
-    π.buffered_level_grid_charge μ cfg hd hb U x r hinside m H _ e q n hl
+    π.buffered_level_grid_charge μ cfg hd hb U x r law mU m H hH _ (ENNReal.ofReal_pos.mpr hp) e q n hl
   have hc : (S.card:ℝ) ≤ (34*d)^d*(1+T.2+T.1) := calc
     _ = ((S.card:ℝ)*(1/a)^d)*a^d := by rw [mul_assoc,hinv,mul_one]
     _ ≤ _ := mul_le_mul_of_nonneg_right ch (pow_nonneg ha.le d)

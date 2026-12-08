@@ -441,3 +441,12 @@ import Paper62.InitializedReturn
 import Paper62.MaximalMoment
 import Paper62.IntervalJoin
 import Paper62.Coupling
+import Paper62.AllHorizonJoin
+import Paper62.JoinObstruction
+import Paper62.EventualMisses
+import Paper62.MissPath
+import Paper62.CouplingWeakLimit
+import Paper62.ManuscriptAvoidance
+import Paper62.ManuscriptSpending
+import Paper62.BaseCommonComparison
+import Paper62.BorelQueryProduct

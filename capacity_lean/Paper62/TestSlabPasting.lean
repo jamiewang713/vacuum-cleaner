@@ -12,7 +12,7 @@ namespace Capacity.Paper62
 theorem capacity_test_pasted_law.{u} :
     ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ h₁ : ℝ, 0 < h₁ → h₁ ≤ h₀ →
       ∀ α A B h : ℝ, 0 < α → 20*α < h₁ → 0 ≤ A → 0 ≤ B → 0 < h → 6*h < Real.log 1.02 →
-      ∀ᶠ d : ℕ in atTop, ∀ T S : ℕ, baseHorizon α d < S → 2*S ≤ T →
+      ∀ᶠ d : ℕ in atTop, ∀ T S : ℕ, baseHorizon α d < T → 2*S ≤ T →
       ∀ {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] {cfg : Ω → Configuration d},
       UnitPoissonCountLaw μ cfg → Measurable cfg →
       let ε := 1/(1000*((d:ℝ)+B+1))
@@ -27,14 +27,19 @@ theorem capacity_test_pasted_law.{u} :
         (∀ n : ℕ, 2 ≤ n → Real.exp d ≤ n → n ≤ N →
           Q {w | ∃ j ≤ n, 80002*(n:ℝ)^(0.46:ℝ) < ‖E w j‖} ≤ ENNReal.ofReal (323*Real.exp (-(Real.log n)^2/32000))) ∧
         ∀ l : ℕ, let m := 2^l*N
-          m ≤ S → Q {w | ∃ j ≤ m, 80004*(m:ℝ)^(0.46:ℝ) < ‖E w (m+j)-E w m‖} ≤
+          m < S → Q {w | ∃ j ≤ m, 80004*(m:ℝ)^(0.46:ℝ) < ‖E w (m+j)-E w m‖} ≤
             ENNReal.ofReal (332*Real.exp (-(Real.log m)^2/32000)) := by
   obtain ⟨H,hH,pieces⟩ := capacity_test_slab_laws.{u}
   refine ⟨H,hH,?_⟩
   intro h₁ h₁p small α A B h hα sep hA hB hh gap
   filter_upwards [pieces h₁ h₁p small α A B h hα sep hA hB hh gap,induction_maximal_join_tail.{u} hα hA hB hh gap] with d pieces joins
   intro T S above stop Ω _ μ _ cfg hp hc ε N prior win Mstar σ E
-  have NS : N < S := above
+  by_cases within : S ≤ N
+  · obtain ⟨range,⟨Q,⟨hQ,walk,br⟩,baseTest⟩,_⟩ := pieces T above hp hc prior win
+    refine ⟨range,Q,hQ,walk,br,baseTest,?_⟩
+    intro l m ms
+    exact (ms.not_ge (within.trans (Nat.le_mul_of_pos_left N (Nat.two_pow_pos l)))).elim
+  have NS : N < S := Nat.lt_of_not_ge within
   have sp : 0 < S := (Nat.zero_le _).trans_lt NS
   obtain ⟨range,⟨M₀,law₀,base⟩,higher⟩ := pieces T (by omega) hp hc prior win
   obtain ⟨b,eqN⟩ := (baseHorizon_spec α d).1.1.1
@@ -83,6 +88,7 @@ theorem capacity_test_pasted_law.{u} :
     refine ⟨j,hj,?_⟩
     simpa only [Nat.zero_add,Nat.cast_zero,hw,sub_zero,E] using far
   · intro l m ms
+    have ms := ms.le
     have mp : 0 < m := Nat.mul_pos (Nat.two_pow_pos _) (eqN ▸ Nat.two_pow_pos _)
     have exp : l+b ≤ S.log2 := (Nat.le_log2 sp.ne').mpr (by rw [pow_add,← eqN]; exact ms)
     let i : Fin (K+1) := ⟨l+1,by dsimp [K]; omega⟩
