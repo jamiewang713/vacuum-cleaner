@@ -1,0 +1,2074 @@
+\documentclass[10pt]{article}
+\usepackage[english]{babel}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs,array,longtable}
+\usepackage[colorlinks=true,allcolors=blue,pdfauthor={},pdftitle={A Brownian coupling for the Poisson greedy walk in high dimension}]{hyperref}
+\usepackage{cite}
+\usepackage{mathtools}
+\mathtoolsset{showonlyrefs}
+\setlength{\emergencystretch}{1.3em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\EscCap}{\mathcal C}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Hone}{\eqref{h1}}
+\newcommand{\Htwo}{\eqref{h2}}
+\newcommand{\tspend}{\tau_{\mathrm{spend}}}
+\newcommand{\demon}{\mathrm{demon}}
+\newtheorem*{h1}{Assumption (H1): Transition probabilities}
+\newtheorem*{h2}{Assumption (H2): Demon relaxed times}
+\title{A Brownian coupling for the Poisson greedy walk in high dimension}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+A vacuum cleaner on a Poisson point process moves to the nearest remaining point and erases it. We prove that in sufficiently high dimension the vacuum cleaner walk can be coupled to a Brownian motion.As a consequence, almost surely the vacuum cleaner removes a set of points of density zero, yet crosses any fixed hyperplane infinitely often. This answers four questions posed by Bordenave, Foss and Last, one of which is due to Kesten.
+\end{abstract}
+\section{Introduction}\label{sec:walk}
+
+Consider a vacuum cleaner moving in $\R^d$. Initially the vacuum cleaner is at the origin and the dust particles are distributed according to a Poisson process $\Pi$ of intensity one. At each step, the vacuum cleaner moves to the nearest dust particle, removes it and repeats the procedure. Let $W_t$ be the position of the vacuum cleaner after $t$ steps.
+
+In this paper we show that, in sufficiently high dimension, the vacuum cleaner scales to Brownian motion. As we explain below, the following theorem also answers four questions posed in~\cite[Problems~2.1--2.4]{bordenave2011greedy}.
+
+\begin{theorem}\label{th:main}
+There exist absolute constants $c,C>0$ and $d_0$ such that for every $d\ge d_0$ there exists a deterministic $\sigma_d\in (0,1)$ with the following property. There exists a standard Brownian motion $B$ in $\R^d$ such that for every integer $n\ge2$,
+\begin{equation}\label{eq:main}
+\Pp\left(\max_{0\le j\le n}|W_j-\sigma_d B_j|>Ca_dn^{0.48}\right)
+\le Ce^{-c\log^2(2n)},
+\end{equation}
+where $a_d=|B(0,1)|^{-1/d}$.
+Moreover, extending $W$ by linear interpolation, we have
+\begin{equation}\label{eq:cal}
+\left(\frac{W_{nt}}{\sqrt n}\right)_{0\le t\le T}
+\Longrightarrow (\sigma_d B_t)_{0\le t\le T},
+\qquad
+\left|\frac{d\sigma_d^2}{a_d^2\Gamma(1+2/d)}-1\right|
+\le Ce^{-cd}.
+\end{equation}
+where the convergence is in $C([0,T],\R^d)$ equipped with the uniform norm. 
+\end{theorem}
+
+
+\subsection{Previous work and open problems}
+
+Bordenave, Foss and Last~\cite{bordenave2011greedy} studied the vacuum cleaner under the name of the \emph{greedy walk}. They asked whether the vacuum cleaner leaves any dust particles behind and whether the density of the particles it removes exists and is strictly between zero and the intensity of the Poisson process. They also recorded a question of Kesten. Does the vacuum cleaner cross any fixed hyperplane infinitely
+often?
+
+In one dimension these questions are closely related. Indeed, the vacuum cleaner cannot jump over a dust particle without removing it. Thus, if it crosses the origin infinitely often, it must eventually remove every dust particle. A simple Borel-Cantelli argument shows, however, that almost surely the vacuum cleaner eventually chooses a direction and moves in that direction forever. Conditional on the
+vacuum cleaner tending to $+\infty$, Gabrysch~\cite{gabrysch2016distribution} determined the distribution of the number of particles it removes on the negative half-line.
+
+A small change in the model leads to quite different behavior. Rolla, Sidoravicius and Tournier~\cite{rolla2014greedy} considered a variant in which each dust particle independently requires two visits with probability $p$ and one visit otherwise. They showed that for every $p\in(0,1]$ the vacuum cleaner almost surely removes every
+particle. Gabrysch and Th\"ornblad~\cite{gabrysch2018greedy} gave a necessary and sufficient condition on the intensity measure of an inhomogeneous Poisson process on the line for the greedy walk to visit every point almost surely.
+
+In higher dimensions the vacuum cleaner can cross a hyperplane without coming close to the particles it left behind on the other side. Bordenave, Foss and Last~\cite{bordenave2011greedy} conjectured that the density of the removed particles is positive in dimension two and zero in every dimension $d\ge3$.
+
+Theorem~\ref{th:main} confirms the latter conjecture in sufficiently high dimension. More precisely, let $D=\{W_1,W_2,\ldots\}$ be the set of particles eventually removed by the vacuum cleaner. Then
+\[
+\lim_{r\to\infty}\frac{\#(D\cap[0,r]^d)}{r^d}=0
+\qquad\text{almost surely and in }L^1.
+\]
+Nevertheless, for each fixed hyperplane, the vacuum cleaner almost surely crosses it infinitely often.
+
+Both assertions follow from~\eqref{eq:main}. Indeed, by the coupling and the Gaussian small ball estimate, for sufficiently large $d$,
+\[
+\sum_{n=1}^{\infty}
+\Pp\bigl(|W_n|\le a_dn^{0.48}\bigr)<\infty.
+\]
+Since $[0,r]^d\subseteq\{x:|x|\le\sqrt d\,r\}$, it follows that
+\[
+\#(D\cap[0,r]^d)
+\le \left(\frac{\sqrt d\,r}{a_d}\right)^{1/0.48}
++\sum_{n=1}^{\infty}\one_{\{|W_n|\le a_dn^{0.48}\}}.
+\]
+The sum on the right is integrable, which proves the density assertion. For the second assertion, project the coupling onto a unit normal to the hyperplane. By~\eqref{eq:main} and Borel-Cantelli, the coupling error is almost surely $o(\sqrt n)$. The law of the iterated logarithm therefore implies that the projection of the vacuum cleaner has limsup $+\infty$ and liminf $-\infty$.
+
+\subsection{Proof outline}
+
+Our proof is inspired by the recent work of Elboim and Kozma~\cite{elboim2026once} on once-reinforced random walk. Roughly speaking, the idea is to show that erasing the history of the vacuum cleaner at a given time only slightly perturbs its future trajectory. Provided with such an estimate, we may divide the trajectory of
+the vacuum cleaner into a number of intervals and approximate its displacement in each interval by that of an independent vacuum cleaner, which then allows us to couple the vacuum cleaner with a Brownian motion.
+
+In order to explain why one might expect the above approximation to hold, suppose that at some time $t$ the vacuum cleaner has explored very little in the neighborhood of its current position. We call such a time a \emph{relaxed time}. Our intuition is that
+a fresh vacuum cleaner started at $W_t$ is unlikely to visit the region explored before time $t$, in which case the two vacuum cleaners can be coupled to have identical trajectories from time $t$ on. Thus a key ingredient in our proof is to show that most times in every sufficiently long time interval are relaxed.
+
+The implementation of the above idea requires an induction between the estimates on the transition probabilities and on the relaxed times, for the following reason. In order to show that a fresh vacuum cleaner is unlikely to visit the previously explored region, we need an upper bound on its transition probabilities, which we will derive from the Brownian coupling. On the other hand, as mentioned above, in order to obtain the Brownian coupling we need to show the existence of many relaxed times. In fact, the Brownian coupling will also be crucially used in proving the existence of many relaxed times. In what follows we describe the main content of each subsequent section.
+
+In Section~\ref{sec:base}, we prove the Brownian coupling and the transition probability estimate up to time $N$, where $N$ is doubly exponential in $d$. Here we take advantage of the fact that in high dimensions the intersection of two balls of
+the same radius, neither of which contains the center of the other, has exponentially small volume compared to that of the balls. This allows us to show, by induction, that up to time $N$ the trajectory of the vacuum cleaner is sufficiently sparse so that we may erase its history at any given time with a small perturbation to its future trajectory. Along the way, we also obtain an estimate on the diffusion coefficient in
+\eqref{eq:cal}.
+
+In Section~\ref{sec:protected}, we formulate our two induction hypotheses \Hone\ and \Htwo\ on the transition probabilities and on the relaxed times, respectively. As in~\cite{elboim2026once}, in order to apply the induction hypothesis on relaxed times in a
+smaller box, we introduce a demon which has the freedom to determine the behavior of the vacuum cleaner outside the box. One additional difficulty in our setting is that the vacuum cleaner may explore a large portion of a box without removing a single dust particle therein. Thus in defining a relaxed time we need to control both the number of dust particles removed and the volume of the region explored in a neighborhood of
+the vacuum cleaner.
+
+In order to control the volume of the explored region, we introduce a notion of capacity which, roughly speaking, measures the total probability of escaping from the explored region when starting from points therein. In Proposition~\ref{pr:capacity}, we give an upper bound on the capacity of the explored region in a ball. The intuition is
+that if the capacity is large, the vacuum cleaner has many opportunities to escape from the ball and subsequently spend a long time elsewhere, and thus is unlikely to explore too much in the ball.
+
+In Section~\ref{sec:spatialbase}, we verify the induction hypothesis \Htwo\ up to time $N$. To this end, we consider the first time that some ball contains too much history.
+Using a last exit decomposition together with the Brownian coupling obtained in Section~\ref{sec:base}, we show that the capacity of the history in this ball has to be large, which is unlikely by Proposition~\ref{pr:capacity}. One difficulty in applying the last exit decomposition is that the vacuum cleaner is non-Markovian. In order to address this, we control the volume of the intersection of the regions explored before
+and after a given time, which allows us to compare the vacuum cleaner after its last exit with a fresh vacuum cleaner.
+
+In Section~\ref{sec:joins}, we prove \Hone\ at time $T$ assuming \Hone\ and \Htwo\ at all previous times. To this end, we consider two vacuum cleaners, one of which is obtained by erasing the history of the other at a given time. By \Htwo, in every sufficiently long time interval there exists a time which is relaxed for both vacuum cleaners. At such a time, we may apply \Hone\ to show that with high probability the two
+vacuum cleaners can be coupled to have identical increments thereafter. In case the coupling fails, we may simply wait until the next time which is relaxed for both vacuum cleaners and repeat the procedure. This allows us to bound the difference between the two trajectories in Proposition~\ref{pr:join}, from which we derive the Brownian coupling and consequently \Hone.
+
+It remains to verify \Htwo\ at the correct scale $R$ associated to time $T$. For this purpose we consider separately balls of radii above and below $r=\lceil R^\delta\rceil$ for some small $\delta>0$.
+
+In Section~\ref{sec:heavy}, we consider balls of radii at least $r$. The proof is similar to that in Section~\ref{sec:spatialbase}, with one important difference.
+We no longer have a sufficiently good bound on the volume of the intersection of the regions explored before and after a given time. While Proposition~\ref{pr:join} allows us to approximate the vacuum cleaner after its last exit by a fresh vacuum cleaner, the error in this approximation may be much larger than the distance of the vacuum cleaner to the history.
+To address this, we consider the last exit from a suitable enlargement of the history. We then show that a fresh vacuum cleaner started near the history has a reasonable probability of reaching a neighborhood of the last exit position without visiting the history, at which point we may apply Proposition~\ref{pr:join} to couple the two vacuum cleaners.
+
+In Section~\ref{sec:parent}, we deal with balls of radii smaller than $r$ by applying \Htwo\ in boxes of radius $r$. There are two reasons why we may not be able to apply the
+conclusion of \Htwo\ in a smaller box. Either the event in \Htwo\ fails in this box, or the vacuum cleaner has already spent too much time therein. For the former, we prove a
+product bound on the probability that \Htwo\ fails in a collection of disjoint boxes. For the latter, we show that if the vacuum cleaner were to spend too much time in many
+well-separated boxes, it would have many opportunities to escape from the union of these boxes. Altogether, this allows us to show that the vacuum cleaner spends very little time in bad boxes and thus completes the induction.
+
+Finally, in Section~\ref{sec:infinite}, we prove the convergence of the diffusion coefficient and obtain a coupling with a single Brownian motion by taking a subsequential limit of the couplings obtained in Section~\ref{sec:joins}. This completes
+the proof of Theorem~\ref{th:main}.
+
+\subsection*{Statement on the use of AI}
+
+The author provided an outline of the proof to OpenAI's ChatGPT and Codex, which were used to help develop the details of the arguments, prepare the manuscript, and formalize the proofs in Lean. The author takes full responsibility for the mathematical correctness of the paper and its formalization.
+
+
+\section{The free walk up to double exponential time}\label{sec:base}
+Let
+\[
+L_i=B(W_{i-1},|W_i-W_{i-1}|),\qquad F_j=\bigcup_{i=1}^j L_i,
+\]
+and put $F_0=\varnothing$. We call $F_j$ the history of the vacuum cleaner at time $j$. Given $W_0,\ldots,W_j$, the remaining dust particles form a Poisson process of intensity one outside $F_j$. Consequently, the conditional density of $W_{j+1}$ at
+$y$ is
+\[
+\one_{\{y\notin F_j\}} \exp\left\{-|B(W_j,|y-W_j|)\setminus F_j|\right\}.
+\]
+In particular, the random variables $|F_i\setminus F_{i-1}|$ are independent exponential random variables of mean one. Writing $G_j=|F_j|$ and using that $L_i\subset F_j$ for every $i\le j$, we get
+\begin{equation}\label{eq:gamma}
+	\max_{1\le i\le j}|W_i-W_{i-1}|\le a_dG_j^{1/d},
+	\qquad
+	\left\|\max_{i\le j}|W_i|\right\|_p
+	\le Ca_dj(j+p)^{1/d}
+\end{equation}
+for every $j\ge1$ and $p\ge2$.
+
+It will be convenient to construct the vacuum cleaner using a sequence of independent Poisson processes $\Pi_1,\Pi_2,\ldots$ of intensity one in $\R^d$. Given $W_0,\ldots,W_j$, let $z$ be the point of $\Pi_{j+1}$ closest to the origin such that
+$W_j+z\notin F_j$, and put $W_{j+1}=W_j+z$. By the conditional density above, this gives the same law for $W$. We call the points of $\Pi_i$ the \emph{proposals} at step $i$.
+
+
+Let $m_0=d^{100}$. Take $h_1>0$ sufficiently small, then $0<20\alpha<h_1$, and let $N$ be the smallest power of two strictly greater than $\exp(\exp(\alpha d))$. Put $\beta_m=(\E|W_m|^2/m)^{1/2}$ for $m\ge1$.
+
+\begin{proposition}\label{pr:base}
+For all sufficiently large $d$, the following hold.
+\begin{enumerate}
+\item Except on an event of probability at most $e^{-\log^8(4N)}$, all jumps through $N$ have length at most $1.05a_d$, and
+\[
+ \#\{1\le j\le N:W_j\in B(x,r)\}\le e^{h_1d}(r/a_d)^4
+ \qquad(x\in\R^d,\ r\ge a_d).
+\]
+\item For $m_0\le t\le N$,
+\[
+ \Pp(|W_t|\le a_dt^{1/4})\le t^{-d/8}.
+\]
+For two independent fresh walks of deterministic lengths $u,v$ with $u+v\le N$,
+\[
+ \Pp\!\left(\max_{0\le j\le n-u}
+ |W_{u+v}-W_u-W^{(u)}_v|>n^{2\epsilon}\right)\le Ce^{-c\log^2 n}.
+\]
+Moreover,
+\[
+ |\beta_m-a_d\sqrt{\Gamma(1+2/d)}|\le Ca_de^{-cd}
+ \qquad(1\le m\le N).
+\]
+\item For each dyadic $M\le N$ there is one coupling of $W$ and a standard Brownian motion $B$ such that, for every $2\le n\le M$,
+\[
+ \Pp\!\left(\max_{j\le n}\left|W_j-\frac{\beta_M}{\sqrt d}B_j\right|
+       >Ca_dn^{1/3}\log^6(2n)\right)\le Ce^{-c\log^2(2n)}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\subsection{Erasing a sparse past}
+Let $Y$ use the relative Poisson proposals of Section~\ref{sec:walk}. It takes the shortest admissible proposal of length at most $1.05a_d$ and adds the corresponding search ball to its history. If there is no such proposal, it takes a step of length one in an independent uniform direction and clears its active history. Let $Z$ use the same proposals and auxiliary directions, starting every search with empty history. Both walks start at the origin.
+
+Call $y_0,\ldots,y_t$ \emph{sparse} if
+\begin{equation}\label{eq:basesparse}
+ \#\{0\le i\le t:y_i\in B(z,r)\}\le e^{h_1d}(r/a_d)^4
+ \qquad(z\in\R^d,\ r\ge a_d).
+\end{equation}
+In the next four lemmas fix $m_0\le n\le N$ and assume
+\begin{equation}\label{eq:cutoffih}
+ \Pp(|Y_j|\le a_dj^{1/4})\le j^{-10}
+ \qquad(m_0\le j<n).
+\end{equation}
+At $n=m_0$ the assumption is empty.
+
+\begin{lemma}[Restart from a sparse history]\label{le:sparse}
+Fix a sparse history of $Y$ ending at $x$. Start two walks at $x$ on the same future proposals and auxiliary directions. Let $Y^{\rm old}$ retain its active history and $Y^{\rm fresh}$ start with empty history. Then
+\begin{equation}\label{eq:sparseagreement}
+ \Pp\bigl(Y_j^{\rm old}=Y_j^{\rm fresh}\text{ for every }0\le j<n\bigr)
+ \ge \tfrac78 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $F$ be the union of balls in the history and let $\sigma$ be the first step with different search outcomes. Every ball added before $\sigma$ is common to the two walks. Thus
+\[
+ \{\sigma=j\}\subseteq\{Y_j^{\rm fresh}\in F\}.
+\]
+Suppose two walks reach a common position $z$, then we have $|z-y|\ge r$ for each old ball $B(y,r)$. For $w\in B(z,1.05a_d)\cap B(y,r)$,
+\[
+ \left|w-\frac{z+y}{2}\right|^2
+ =\frac{|w-z|^2+|w-y|^2}{2}-\frac{|z-y|^2}{4}
+ \le \frac{(1.05a_d)^2}{2}+\frac{r^2}{4}
+ \le \frac34(1.05a_d)^2.
+\]
+Since $|B(0,a_d)|=1$, the intersection has volume at most $(1.05\sqrt3/2)^d$. All contributing centers lie in $B(z,3a_d)$. By \eqref{eq:basesparse} and the Poisson law,
+\begin{equation}\label{eq:baselens}
+ |B(z,1.05a_d)\cap F|\le 3^4e^{h_1d}(1.05\sqrt3/2)^d,
+ \qquad
+ \Pp(\sigma\le m_0)\le m_0\,3^4e^{h_1d}(1.05\sqrt3/2)^d.
+\end{equation}
+Here in the second inequality we used the union bound and the fact that the difference only occur when there is a Poisson point in $B(z,1.05a_d)\cap F$.
+
+For $m_0<j<n$, put $\rho=|Y_j^{\rm fresh}-x|$. By \eqref{eq:cutoffih},
+$\Pp(\rho\le a_dj^{1/4})\le j^{-10}$. Conditional on $\rho$, the fresh endpoint has uniform direction whenever $\rho>0$. For $\rho>a_dj^{1/4}$ the old balls meeting the sphere have centers in $B(x,\rho+2a_d)$. A ball of radius $s\le\rho/2$ cuts out a cap of angular radius at most $\theta=\arcsin(s/\rho)$. Its surface fraction is at most
+\[
+ \frac{\int_0^\theta\sin^{d-2}v\,dv}{\int_0^\pi\sin^{d-2}v\,dv}
+ \le \frac{\sin^{d-1}\theta}{\cos\theta}
+ \le (2s/\rho)^{d-1}.
+\]
+Taking $s=1.05a_d$ gives
+\[
+ \Pp(Y_j^{\rm fresh}\in F\mid\rho)
+ \le e^{h_1d}\left(\frac{\rho+2a_d}{a_d}\right)^4
+               \left(\frac{2.1a_d}{\rho}\right)^{d-1}
+ \le e^{h_1d}C^d j^{-(d-5)/4}.
+\]
+Choose $h_1$ so that $e^{h_1}1.05\sqrt3/2<1$. The bound in \eqref{eq:baselens} for the first $m_0$ steps and the sum
+\[
+ \sum_{m_0<j<n}\left(j^{-10}+e^{h_1d}C^d j^{-(d-5)/4}\right)
+\]
+tend to zero uniformly in $n$. Their sum is at most $1/8$ for large $d$.
+\end{proof}
+
+\begin{lemma}[Sparsity and displacement after a restart]\label{le:basejoins}
+We have
+\begin{equation}\label{eq:cutoffsparse}
+ \Pp(\mbox{$Y_0,\ldots,Y_t$ are sparse})\ge 1 - e^{-2\log^8(4N)}.
+\end{equation}
+Take two independent fresh cutoff walks of deterministic lengths $u,v$ with $u+v\le n$. Run $Y$ on their proposal clouds and auxiliary directions in order. The first walk ends at $Y_u$, and we write $Y^{(u)}$ for the second. Then
+\begin{equation}\label{eq:cutjoin}
+ \begin{aligned}
+  \Pp\bigl(|Y_{u+v}-Y_u-Y^{(u)}_v|>2.1a_d q\bigr)
+     &\le 2^{-q}+2e^{-2\log^8(4N)} \qquad(q=0,1,\ldots),\\
+  \|Y_{u+v}-Y_u-Y^{(u)}_v\|_2 &\le Ca_d .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\tau$ be the first failure of sparsity. Fix a deterministic $1\le i\le n$ and $s\ge a_d$, and put
+\[
+ L=\left\lceil m_0+(2s/a_d+1)^4\right\rceil .
+\]
+Take $T_1=i$ if $i<\tau$ and $T_1=\infty$ otherwise. Select successive visits to $B(Y_i,s)$ by
+\[
+ T_{k+1}=\inf\{t:T_k+L\le t\le n,\ t<\tau,\ |Y_t-Y_i|<s\}.
+\]
+At a finite $T_k$ the history is sparse and $n-T_k<n$. By Lemma~\ref{le:sparse} and \eqref{eq:cutoffih},
+\[
+ \Pp(T_{k+1}<\infty\mid\mathcal F_{T_k})
+ \le \tfrac18+\sum_{j=L}^{n-T_k}j^{-10}\le\tfrac14 .
+\]
+Thus the number $K_{i,s}$ of finite selections satisfies $\Pp(K_{i,s}\ge k)\le4^{1-k}$ for $k\ge1$.
+
+If $\tau\le n$, take a violating ball $B(z,r)$ and let $i$ be its first positive visit. The ball has more than two visits, so $i<\tau$. Choose $s=2^pa_d$, $p\ge0$ an integer, with $2r\le s<4r$. Then $B(z,r)\subset B(Y_i,s)$. Before $\tau$ each positive visit to $B(z,r)$ lies in some $[T_k,T_k+L-1]$.
+\[
+ e^{h_1d}(r/a_d)^4
+ <\#\{j\le\tau:Y_j\in B(z,r)\}\le 2+LK_{i,s},
+ \qquad L\le Cm_0(r/a_d)^4 .
+\]
+Thus $K_{i,s}\ge ce^{h_1d}/m_0$. Since $r<a_d(n+1)^{1/4}$, there are at most $Cn\log(2n)$ possible pairs $(i,s)$. Hence
+\[
+ \Pp(\tau\le n)\le Cn\log(2n)\exp\{-ce^{h_1d}/m_0\}
+ \le e^{-2\log^8(4N)}
+\]
+by $20\alpha<h_1$ and $\log(4N)\asymp e^{\alpha d}$, and we proved \eqref{eq:sparseagreement}
+
+For $u=0$ the two displacements coincide. We may therefore take $u\ge1$, so $v<n$. Let $\mathcal G$ be the event that $Y$ is sparse through time $u+v$ and $Y^{(u)}$ is sparse through time $v$. Then $\Pp(\mathcal G^c)\le2e^{-2\log^8(4N)}$.
+Let $H$ be the number of differing increments, i.e.,
+\[
+H=\#\{1\leq s\leq v: Y_{u+s}-Y_{u+s-1}\neq Y^{(u)}_s-Y^{(u)}_{s-1}\}.
+\]
+By \eqref{eq:sparseagreement},
+\[
+ \Pp(H\ge q+1,\mathcal G)\le4^{-(q+1)},\qquad
+ |Y_{u+v}-Y_u-Y^{(u)}_v|\le2.1a_dH.
+\]
+This proves the tail in \eqref{eq:cutjoin} and therefore the $L_2$ bound.
+\end{proof}
+
+\subsection{The return estimate}
+\begin{lemma}[Displacement of a fresh block]\label{le:baseblock}
+For $1\le j\le n$, on the common proposals,
+\begin{equation}\label{eq:diff}
+ \|Y_j-Z_j\|_2\le Ca_de^{-cd}\sqrt j .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:cutoffescape}
+ \Pp(|Y_j|\ge c a_d\sqrt j)\ge c .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the proof of Lemma~\ref{le:sparse}, write $F_t$ as the explored region at time $t$. We got that
+\[
+\mathbb P(Y_{t+1}\in F_t) \leq 3^4e^{h_1d}(1.05\sqrt 3 /2)^d.
+\]
+Thus for $j\le\lfloor1.01^d\rfloor$ this gives $\|Y_j-Z_j\|_2\le Ca_de^{-cd}$.
+
+For larger $j$, bisect each interval into pieces differing in length by at most one until every leaf has length at most $\lfloor1.01^d\rfloor$. For a step interval $I$, write $Y(I)$ and $Z(I)$ for the endpoints of fresh copies of $Y$ and $Z$ run from the origin on the proposals and auxiliary directions indexed by $I$. For each parent $I$ with consecutive children $I_1,I_2$, the walks ending at $Y(I_1)$ and $Y(I_2)$ are independent. Telescoping expresses $Y_j-Z_j$ as the sum of $Y(I)-Z(I)$ over the leaves and $Y(I)-Y(I_1)-Y(I_2)$ over the parents. At a given depth the parents use disjoint proposals and auxiliary directions, and reflection centers each summand. Summing over the $q$ parents at this depth, \eqref{eq:cutjoin} gives
+\[
+ \left\|\sum_I\bigl(Y(I)-Y(I_1)-Y(I_2)\bigr)\right\|_2^2
+ =\sum_I\bigl\|Y(I)-Y(I_1)-Y(I_2)\bigr\|_2^2\le Ca_d^2q.
+\]
+The same identity holds for the independent centered leaf differences. There are $O(j/1.01^d)$ leaves. Summing $Ca_d 2^{l/2}$ up to depth $\lceil\log_2(j/\lfloor1.01^d\rfloor)\rceil$ proves \eqref{eq:diff}.
+
+The increments of $Z$ are independent, centered and bounded by $1.05a_d$. The probability that the nearest proposal has length in $(a_d,1.05a_d)$ is $e^{-1}-e^{-(1.05)^d}$. Therefore
+\[
+ \E|Z_j|^2=j\E|Z_1|^2\ge ca_d^2j,\qquad
+ \E|Z_j|^4\le 3(1.05a_d)^4j^2.
+\]
+Paley--Zygmund for $|Z_j|^2$, followed by Chebyshev's inequality in \eqref{eq:diff}, gives \eqref{eq:cutoffescape}.
+\end{proof}
+
+\begin{lemma}[Return at time $n$]\label{le:basereturn}
+Under \eqref{eq:cutoffih},
+\[
+ \Pp(|Y_n|\le a_dn^{1/4})\le n^{-d/5}.
+\]
+\end{lemma}
+\begin{proof}
+Let $k=\lceil Cd\log(2n)\rceil$ and partition $[0,n]$ into $k$ blocks of lengths differing by at most one. Write $X_i$ for the fresh displacement on block $i$. These vectors are independent and isotropic. By \eqref{eq:cutoffescape}, on taking $C$ large,
+\[
+ \Pp\!\left(\max_{i\le k}|X_i|<ca_d\sqrt{n/k}\right)
+ \le (1-c)^k\le (2n)^{-3d}.
+\]
+Choose the first index $\ell$ attaining the maximum. Conditional on all lengths and on the other vectors, the chosen vector has uniform direction whenever its length is positive. 
+
+Let $t_i$ be the end of block $i$, with $t_0=0$. By \eqref{eq:cutjoin} and a union bound, all $k$ differences $|Y_{t_i}-Y_{t_{i-1}}-X_i|$ are at most $2.1a_d k$ with probability at least
+\[
+1 - k(2^{-k}+2e^{-2\log^8(4N)})\ge 1 - (2n)^{-2d},
+\]
+so their sum gives
+\[
+|\sum_i X_i -Y_n| \leq 2.1 a_d k^2.
+\]
+Therefore, we have
+\begin{align*}
+\mathbb P(|Y_n|\leq a_d n^{1/4}) 
+&\leq \mathbb E_{X_1,\cdots, |X_\ell|,\cdots X_n} \mathbb P \left(X_\ell \in B\left(-\sum_{i\neq \ell}X_i, a_dn^{1/4}+2.1 a_d k^2\right)\right)
+\\
+&\leq 2(2n)^{-2d}
++\left(\frac{C\sqrt{k}\,(s+2.1a_d k^2)}{a_d\sqrt n}\right)^{d-1} \leq n^{-d/5}.
+\end{align*}
+Here we used the fact that a ball of radius $s$ cuts from a sphere of radius $\rho$ a fraction at most $(2s/\rho)^{d-1}$.
+\end{proof}
+
+Since $2n^{-d/5}\le n^{-10}$, induction from $m_0$ proves the four lemmas through $N$. In particular \eqref{eq:diff} and \eqref{eq:cutjoin} hold for all the indicated lengths, including lengths below $m_0$.
+Now we write $\mathcal R_t$ for the event that the jumps through $t$ have length at most $1.05a_d$ and $W_1,\cdots W_t$ is sparse.
+
+\begin{lemma}[Transfer to the ordinary walk]\label{le:basetransfer}
+On the common proposals,
+\begin{equation}\label{eq:cutofftransfer}
+ \Pp\bigl(\mathcal R_N,\ W_j=Y_j\text{ for all }j\le N\bigr)
+ \ge 1-e^{-\log^8(4N)} .
+\end{equation}
+Moreover, Proposition~\ref{pr:base}(2) hold.
+\end{lemma}
+\begin{proof}
+Before the first reset or loss of sparsity, \eqref{eq:baselens} bounds the previously searched volume in $B(Y_j,1.05a_d)$ by $e^{-cd}$. The unsearched volume is at least $(1.05)^d/2$. Thus
+\[
+ \Pp(\text{a reset or loss of sparsity by }N)
+ \le Ne^{-(1.05)^d/2}+e^{-2\log^8(4N)}
+ \le e^{-\log^8(4N)}.
+\]
+Up to the first reset, $Y$ and $W$ coincide. Lemma~\ref{le:basereturn} now gives
+\[
+ \Pp(|W_t|\le a_dt^{1/4})\le 2t^{-d/5}+e^{-\log^8(4N)}
+ \le t^{-d/8}\qquad(m_0\le t\le N).
+\]
+
+Fix deterministic lengths $u,v$ with $u+v\le N$. For two independent fresh cutoff walks of these lengths and $2\le p\le100\log^2(4N)$, integration of \eqref{eq:cutjoin} up to $2.1a_dN$ gives
+\[
+ \|Y_{u+v}-Y_u-Y^{(u)}_v\|_p
+ \le Ca_dp+Ca_dN(2e^{-2\log^8(4N)})^{1/p}\le Ca_dp.
+\]
+Let $\mathcal E$ be the event that $W_j\ne Y_j$ for some $j\le u+v$ or that $W^{(u)}_r\ne Y^{(u)}_r$ for some $r\le v$. Applying \eqref{eq:cutofftransfer} first to the full walks and then to the fresh walks on the proposals after $u$ bounds each probability by $e^{-\log^8(4N)}$. Thus $\Pp(\mathcal E)\le2e^{-\log^8(4N)}$. By H\"older's inequality and \eqref{eq:gamma},
+\[
+ \|(W_{u+v}-W_u-W^{(u)}_v)\one_{\mathcal E}\|_p
+ \le Ca_dN(N+2p)^{1/d}\Pp(\mathcal E)^{1/(2p)}\le Ca_d .
+\]
+On $\mathcal E^c$ the three endpoints agree with their cutoff counterparts, so
+\[
+ \|W_{u+v}-W_u-W^{(u)}_v\|_p
+ \le \|Y_{u+v}-Y_u-Y^{(u)}_v\|_p+Ca_d\le Ca_dp.
+\]
+
+Since $Y_1=Z_1$ and $\|Z_j\|_2=\sqrt j\,\|Z_1\|_2$, \eqref{eq:diff} yields
+\[
+ |\beta_j-\|W_1\|_2|
+ \le \frac{\|W_j-Y_j\|_2+\|Y_j-Z_j\|_2}{\sqrt j}
+       +\|Y_1-W_1\|_2
+ \le Ca_de^{-cd}.
+\]
+Now the fact that $\|W_1\|_2=a_d\sqrt{\Gamma(1+2/d)}$ concludes Proposition~\ref{pr:base}(2).
+\end{proof}
+
+\subsection{Coupling to Brownian motion}
+Recall that $\beta_m^2=m^{-1}\E|W_m|^2$.
+
+\begin{lemma}[One dyadic interval]\label{le:baseslab}
+Let $m\le N$ be dyadic and put $b=2^{\lfloor(\log_2 m)/3\rfloor}$. There is a coupling of the original proposals on $[0,m]$ and a standard Brownian motion $B$ such that, for every $2\vee 2\log(2m)\le p\le 50\log^2(4N)$,
+\[
+ \Pp\!\left(\max_{j\le m}\left|W_j-\frac{\beta_b}{\sqrt d}B_j\right|
+       >Ca_dm^{1/3}p^3\right)\le Ce^{-p}.
+\]
+\end{lemma}
+\begin{proof}
+Divide $[0,m]$ into $k=m/b$ blocks of length $b$. Let $X_i$ be the endpoint of the fresh walk on block $i$, and put $S_\ell=\sum_{i=1}^{\ell}X_i$, with $S_0=0$.
+
+In a binary decomposition, let $I$ range over the $q$ parents at one depth and let $I_1,I_2$ be the consecutive children of $I$. The vectors $X(I)-X(I_1)-X(I_2)$ are independent across parents and centered by reflection. Symmetrization and Lemma~\ref{le:basetransfer} give
+\[
+ \begin{aligned}
+ \left\|\sum_I\bigl(X(I)-X(I_1)-X(I_2)\bigr)\right\|_p
+ &\le C\sqrt p\left(\sum_I\bigl\|X(I)-X(I_1)-X(I_2)\bigr\|_p^2\right)^{1/2}\\
+ &\le Ca_dp^{3/2}\sqrt q .
+ \end{aligned}
+\]
+Bisecting down to single steps, using $\|W_1\|_p\le Ca_d\sqrt p$, and summing over depths gives
+\begin{equation}\label{eq:baseendpointmoment}
+ \|W_j\|_p\le Ca_dp^{3/2}\sqrt j
+ \qquad(j\le N,\ 2\le p\le100\log^2(4N)).
+\end{equation}
+For $j=\ell b+r$, $0\le r<b$, apply the binary decomposition to the $\ell$ complete blocks. For the last $r$ steps write
+\[
+ W_j-S_\ell=(W_{\ell b}-S_\ell)+W^{(\ell b)}_r
+             +(W_j-W_{\ell b}-W^{(\ell b)}_r).
+\]
+By \eqref{eq:baseendpointmoment}, $\|W^{(\ell b)}_r\|_p\le Ca_dp^{3/2}\sqrt b$, and Lemma~\ref{le:basetransfer} gives $\|W_j-W_{\ell b}-W^{(\ell b)}_r\|_p\le Ca_dp$. Taking the maximum over $j$ costs at most $(m+1)^{1/p}\le C$, so
+\begin{equation}\label{eq:baseblockjoin}
+ \left\|\max_{j\le m}|W_j-S_{\lfloor j/b\rfloor}|\right\|_p
+ \le Ca_dp^{3/2}(\sqrt k+\sqrt b).
+\end{equation}
+
+The $X_i$ are independent and rotation-invariant, with
+\[
+ \E|X_i|^2=b\beta_b^2,\qquad
+ \|X_i\|_{2p}\le Ca_d\sqrt b\,p^{3/2}.
+\]
+Apply Lemma~\ref{le:radialcoupling} and rescale Brownian time by $b$. On one coupling, for every $p$ in the stated range,
+\begin{equation}\label{eq:baseblockcoupling}
+ \Pp\!\left(\max_{\ell\le k}
+ \left|S_\ell-\frac{\beta_b}{\sqrt d}B_{\ell b}\right|
+ >Ca_d k^{1/4}\sqrt b\,p^3\right)\le Ce^{-p}.
+\end{equation}
+Sampling $B$ conditionally on the block endpoints realizes this coupling on the original proposals. Since $\beta_b\le Ca_d$, the Brownian maximal inequality gives
+\[
+ \left\|\max_{j\le m}\frac{\beta_b}{\sqrt d}
+ \left|B_j-B_{b\lfloor j/b\rfloor}\right|\right\|_p
+ \le Ca_d\sqrt{bp}.
+\]
+Combine this with \eqref{eq:baseblockjoin} and \eqref{eq:baseblockcoupling}. Since $b\asymp m^{1/3}$,
+\[
+ \sqrt k+\sqrt b+k^{1/4}\sqrt b
+ =\sqrt{m/b}+\sqrt b+(mb)^{1/4}\le Cm^{1/3}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[One coupling through $M$]\label{le:basehorizon}
+For every dyadic $M\le N$, there is one coupling of the original proposals and a standard Brownian motion $B$ such that, for every $2\le n\le M$,
+\[
+ \Pp\!\left(\max_{j\le n}\left|W_j-\frac{\beta_M}{\sqrt d}B_j\right|
+ >Ca_dn^{1/3}\log^6(2n)\right)\le Ce^{-c\log^2(2n)}.
+\]
+\end{lemma}
+\begin{proof}
+Take two independent fresh walks of length $j$, with $2j\le N$, and run $W$ on their proposal clouds in order. Their endpoints $W_j$ and $W^{(j)}_j$ are centered, so $\|W_j+W^{(j)}_j\|_2=\sqrt{2j}\,\beta_j$. The reverse triangle inequality in $L^2$ and Lemma~\ref{le:basetransfer} give
+\[
+ \sqrt{2j}\,|\beta_{2j}-\beta_j|\le\|W_{2j}-W_j-W^{(j)}_j\|_2\le Ca_d .
+\]
+Summing over dyadic $j$ yields
+\begin{equation}\label{eq:basedyadicbeta}
+ |\beta_M-\beta_b|\le Ca_d/\sqrt b\qquad(b\le M,\ b\text{ dyadic}).
+\end{equation}
+
+Partition $[0,M]$ at $1,2,4,\ldots,M$. On each interval take an independent copy of the coupling of Lemma~\ref{le:baseslab}. Concatenate the Brownian paths and run $W$ on the concatenated proposals with its full history.
+
+Consider an interval $[u,u+m]$, and let $W^{(u)}$ and $B^{(u)}$ be its fresh walk and Brownian motion, both started at zero. With $b=2^{\lfloor(\log_2m)/3\rfloor}$, the two additional errors satisfy
+\[
+ \begin{aligned}
+ \left\|\max_{r\le m}|W_{u+r}-W_u-W^{(u)}_r|\right\|_p
+ &\le (m+1)^{1/p}Ca_dp,\\
+ \left\|\frac{|\beta_M-\beta_b|}{\sqrt d}
+          \max_{r\le m}|B^{(u)}_r|\right\|_p
+ &\le Ca_d\sqrt{mp/b}\le Ca_dm^{1/3}\sqrt p .
+ \end{aligned}
+\]
+The first bound is Lemma~\ref{le:basetransfer} at the cut $u$, and the second follows from \eqref{eq:basedyadicbeta}.
+
+Fix $2\le n\le M$. Let $n'$ be the least dyadic integer at least $n$, and take $p=4\log^2(2n')$. Lemma~\ref{le:baseslab} and the last two bounds give total error at most
+\[
+ Ca_dp^3\sum_{[u,u+m]\subset[0,n']}m^{1/3}
+ \le Ca_dn^{1/3}\log^6(2n)
+\]
+except with probability
+\[
+ C(1+\log n')e^{-p}\le Ce^{-c\log^2(2n)}.
+\]
+The coupling was fixed before $n$ was chosen.
+\end{proof}
+
+Lemmas~\ref{le:basetransfer} and~\ref{le:basehorizon} complete the proof of Proposition~\ref{pr:base}.
+
+\section{The Demon}\label{sec:protected}
+Fix $o\in\R^d$ and $R>0$.
+
+\smallskip
+\noindent\textbf{Definition (demon vacuum cleaner and its history).}
+Sample a unit-intensity Poisson process in $B(o,4R)$. Write $V_j^{\mathrm{demon}}$ for the position of the cleaner after $j$ steps and $S_j$ for its explored history. Initially $S_0=\varnothing$. The demon may choose $V_0^{\mathrm{demon}}$ anywhere in $\R^d$. All its choices are measurable functions of the observations so far and a random seed independent of the Poisson process in $B(o,4R)$.
+
+Suppose the cleaner is at $x=V_{j-1}^{\mathrm{demon}}$. Before the search begins, the demon chooses a radius $L_j\ge0$. If $x\in B(o,4R)$, we require $L_j\ge\dist\bigl(x,B(o,4R)^c\bigr)$, so that the search can reach the boundary. From $x$, grow a ball of radius at most $L_j$, inspecting only the unexplored part of $B(o,4R)$.
+\begin{itemize}
+\item If the ball encounters a point $w$, stop at the first such point, erase it, and set $V_j^{\mathrm{demon}}=w$. The radius reached is $\rho_j=|w-x|$.
+\item If the ball reaches $L_j$ without encountering a point, set $\rho_j=L_j$. The demon then chooses $V_j^{\mathrm{demon}}$ anywhere in $B(o,4R)^c$.
+\end{itemize}
+In either case, record the center, the radius reached, and the point discovered, if any. The step adds the searched ball, clipped to $\overline B(o,4R)$, to the history. Thus
+\[
+ S_j=S_{j-1}\cup\bigl(\overline B(o,4R)\cap\overline B(x,\rho_j)\bigr).
+\]
+The radius $\rho_j$ records how far the search extended, even when the demon subsequently moves the cleaner elsewhere.
+
+Order the stages $\eta$ of the exploration first by search number and then by radius. Write $S_\eta$ for the history swept through $\eta$, including the part of the current search already swept, and $N_\eta(\Lambda)$ for the number of discoveries in $\Lambda$ through $\eta$. At the end of step $j$ we write $\eta=j$, so that
+\[
+ N_j(\Lambda)=\#\{1\le i\le j:V_i^{\mathrm{demon}}\in B(o,4R)\cap\Lambda\}.
+\]
+
+\begin{definition}[heaviness and relaxed times]\label{def:heaviness}
+For a ball $\Lambda=B(x,s)$ put
+\[
+ M_\eta(\Lambda)=|S_\eta^{+1}\cap\Lambda|+N_\eta(\Lambda),
+ \qquad S_\eta^{+1}=\{y:\dist(y,S_\eta)\le1\}.
+\]
+Put $s_0=e^{hd}$, where $\alpha\ll h\ll 1$. For $j\ge1$ write $w=V_j^{\demon}$. For $\ell\ge s_0$, we call $j$ an \emph{$\ell$-relaxed time} if
+\[
+ w\in B(o,4R),\qquad M_j(B(w,r))\le r^6\quad\text{for every }r\in[s_0,\ell].
+\]
+\end{definition}
+
+
+\subsection{The induction hypotheses}
+We induct on the integer $T$. At time $T$, the ordinary walk is tested at time $T$ and the demon walk at radius $R=\left\lfloor\sqrt T/10\right\rfloor$.
+Let $a_*>0$ be the absolute exponent in Lemma~\ref{le:entrance}. Set
+\begin{equation}\label{eq:exponents}
+ \gamma=\frac{1}{10(d+a_*+1)},\qquad
+ \epsilon=\frac{\gamma}{100},\qquad
+ \delta=\frac{\epsilon}{10(d+1)}.
+\end{equation}
+
+\smallskip
+
+\begin{h1} If $T\ge d^{100}$, the ordinary vacuum cleaner started at the origin satisfies
+	\begin{equation*}\tag{\ensuremath{H_1}}\label{h1}
+	\Pp\bigl(|W_T|\le T^{1/4}\bigr)\le T^{-10}.
+	\end{equation*}
+\end{h1}
+
+\begin{h2}
+Suppose $R\ge e^{2Ad}$, where $A\ge1$ is an absolute constant. Fix $o\in\R^d$ and an admissible demon in $B(o,4R)$. Put
+\[
+\tspend(R)= \inf \{t: \#\{V_t^{\mathrm{demon}} \in B(o,R)\}\geq  R^2(\log R)^3\}.
+\]
+With probability at least $1-\exp[-(\log R)^2]$, the following holds for every integer $u\ge0$ such that
+\[
+V_u^{\mathrm{demon}}\in B(o,R),
+\qquad u+\bigl\lceil R^\epsilon\bigr\rceil\le\tspend(R).
+\]
+Each of the next $\bigl\lceil R^\epsilon\bigr\rceil$ steps discovers a point in $B(o,2R)$ and has length at most $4\max\{s_0,\lceil R^\delta\rceil\}$. Moreover,
+\begin{equation*}\tag{\ensuremath{H_2}}\label{h2}
+\#\bigl\{u<j\le u+\bigl\lceil R^\epsilon\bigr\rceil:j\text{ is an }R\text{-relaxed time}\bigr\}
+\ge \min\!\left\{\bigl\lceil R^\epsilon\bigr\rceil,\left\lceil\tfrac9{10}\bigl\lceil R^\epsilon\bigr\rceil+1\right\rceil\right\}.
+\end{equation*}
+\end{h2}
+
+\subsection{Avoiding a sparse set}
+Assuming $\Hone$, we may control the probability of hitting a sparse set.
+\begin{lemma}\label{le:latevisits}
+	Let $W$ be an ordinary walk started at $v$ with empty history, and let $L\ge d^{50}$. Suppose that a closed set $A\subseteq\R^d$ satisfies
+	\begin{equation}\label{eq:latevisitsgrowth}
+		|A^{+1}\cap B(v,r)|\le r^{d/4}\qquad(r\ge L).
+	\end{equation}
+	If \Hone\ holds at every integer $j\in[L^2,T]$, then
+	\[
+	\Pp_v\bigl(W_j\in A\text{ for some integer }L^2\le j\le T\bigr)
+	\le C L^{-18}.
+	\]
+	For $T\le N$, this probability is at most $L^{-cd}$ by Proposition~\ref{pr:base}.
+\end{lemma}
+\begin{proof}
+	Fix $j\ge L^2$ and condition on $|W_j-v|=\rho>j^{1/4}$. The direction is uniform by rotation invariance. Take a maximal unit-separated subset of $A\cap\partial B(v,\rho)$. Its unit balls cover this set, and its half-unit balls are disjoint and lie in $A^{+1}\cap B(v,2\rho)$. Since $L\le\rho^2$, their number is at most
+	\[
+	\frac{\max\{L,2\rho\}^{d/4}}{|B(0,1/2)|}
+	\le (C\sqrt d)^d\rho^{d/2}.
+	\]
+	Each unit ball cuts out a cap of relative area at most $(2/\rho)^{d-1}$, as in the proof of Lemma~\ref{le:sparse}. Thus
+	\[
+	\Pp_v(W_j\in A\mid |W_j-v|=\rho)
+	\le (C\sqrt d)^d\rho^{1-d/2}\le j^{-d/10},
+	\]
+	where the last inequality uses $j\ge d^{100}$ and $d$ sufficiently large. Summing over the integer lags gives
+	\[
+	\Pp_v\bigl(\exists j\in[L^2,T]:W_j\in A\bigr)
+	\le\sum_{L^2\le j\le T}
+	\bigl[\Pp_v(|W_j-v|\le j^{1/4})+j^{-d/10}\bigr].
+	\]
+	By \Hone, the first term is at most $j^{-10}$. For $T\le N$, Proposition~\ref{pr:base} gives $j^{-d/8}$ since $a_d\ge1$. Summing the two bounds proves the respective claims.
+\end{proof}
+
+
+\begin{lemma}\label{le:relaxedavoidance}
+Suppose that \Hone\ holds for all $d^{100}\le j\le H$. Let $t$ be an $\ell$-relaxed time and let $w$ be the position of the vacuum cleaner at time $t$. In the case of the demon, assume further that $B(w,s_0)\subseteq B(o,4R)$.
+Let $W$ be a fresh vacuum cleaner started at $w$. Then
+\[
+\Pp_w\bigl(W_j\in S_t\cap\overline B(w,3\ell/4)\text{ for some }1\le j\le H\bigr)=o_d(1)
+\]
+uniformly over the history up to time $t$ and over $H$. In particular, if $t$ is $\ell$-relaxed for every $\ell\ge s_0$, then
+\[
+\Pp_w\bigl(W_j\in S_t\text{ for some }1\le j\le H\bigr)=o_d(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $F=S_t\cap\overline B(w,3\ell/4)$. Since $t$ is $\ell$-relaxed, for every $r\ge d^{50}$ we have
+\[
+|F^{+1}\cap B(w,r)|\le \max\{r,s_0\}^6\le r^{d/4},
+\]
+where for $r>\ell$ we used that $F^{+1}\subseteq B(w,\ell)$. Thus by Lemma~\ref{le:latevisits} with $L=d^{50}$,
+\[
+\Pp_w\bigl(W_j\in F\text{ for some }m_0\le j\le H\bigr)\le Cd^{-900}.
+\]
+It remains to deal with the first $m_0=d^{100}$ steps.
+	
+We claim that every search ball in the history which intersects $B(w,s_0/2)$ has radius at most $1.05a_d$. Indeed, otherwise its intersection with $B(w,s_0)$ would contain a ball of radius $1.05a_d$, implying that
+\[
+M_t(B(w,s_0))\ge (1.05)^d>s_0^6,
+\]
+a contradiction. Here we used that $h$ is sufficiently small. Consequently, all the search balls intersecting $B(w,s_0/2)$ have their centers in $B(w,s_0)$. Since each such center is either the initial position or a previously discovered dust particle, there are at most
+\[
+1+N_t(B(w,s_0))\le 1+s_0^6
+\]
+such balls. We may now proceed as in the proof of Lemma~\ref{le:sparse}. By~\eqref{eq:gamma} and Markov's inequality,
+\[
+\Pp_w\left(\max_{1\le j\le m_0}|W_j-W_{j-1}|>1.05a_d\right)\le m_0(1.05)^{-d}.
+\]
+As long as all the jumps have length at most $1.05a_d$, the vacuum cleaner stays in $B(w,s_0/2)$ during the first $m_0$ steps. Moreover, until the first visit to $S_t$ after time zero, the vacuum cleaner lies outside the interior of every old search ball. Thus, by the same calculation as in~\eqref{eq:baselens}, the intersection of $B(W_{j-1},1.05a_d)$ with any one of these balls has volume at most $(1.05\sqrt3/2)^d$.
+	
+Since the conditional density of $W_j$ is bounded by one, a union bound gives
+\[
+\Pp_w\bigl(W_j\in S_t\text{ for some }1\le j\le m_0\bigr)
+\le m_0(1.05)^{-d}+m_0(1+s_0^6)(1.05\sqrt3/2)^d=o_d(1).
+\]
+This proves the first assertion. The second claim follows by taking $\ell$ sufficiently large.
+\end{proof}
+
+\subsection{Capacity estimates}
+Fix an even integer $H\ge2$ and an integer $1\le m<H/2$. Under $\Pp_z$, let $W$ be the ordinary vacuum cleaner started at $z$ with empty history in a fresh Poisson process of intensity one.
+For a closed set $A$, a center $x\in\R^d$ and a radius $r>0$, let $\Omega_{z,R}(A,B(x,3r))$ be the event that $W_0=z$ and
+\[
+ \begin{aligned}
+ W_i\notin A,\quad B\bigl(w_{i-1},|w_i-w_{i-1}|\bigr)\subset B(o,4R) &\qquad (1\le i\le H),\\
+ W_i\notin B(x,3r)                       &\qquad (m\le i\le H),\\
+ W_i\in B(o,R)                          &\qquad (H/2\le i\le H).
+ \end{aligned}
+\]
+Similarly, let $\hat\Omega_{z,R}(A,B(x,3r))$ be the ``coarse version'' of $\Omega_{z,R}(A,B(x,3r))$ that $W_0=z$ and
+\[
+\begin{aligned}
+	W_i\notin A^{+5},\quad B\bigl(w_{i-1},|w_i-w_{i-1}|\bigr)\subset B(o,4R)^{-5} &\qquad (1\le i\le H),\\
+	W_i\notin \overline B(x,3r+5)                       &\qquad (m\le i\le H),\\
+	W_i\in B(o,R)^{-5}                          &\qquad (H/2\le i\le H).
+\end{aligned}
+\]
+Define
+\begin{equation}\label{eq:integralcapacity}
+ \EscCap(A)=\int_{A\cap B(x,3r)}\Pp_z\bigl(\Omega_{z,R}(A,B(x,3r))\bigr)\,dz .
+\end{equation}
+and
+\begin{equation}\label{eq:gridcapacity}
+ \widehat{\EscCap}(A)=\sum_{z\in\Gamma\cap A^{+1}}
+ \Pp_z\bigl(\hat\Omega_{z,R}(A,B(x,3r))\bigr),
+\end{equation}
+where
+\[
+\Gamma=(2\sqrt d)^{-1}\mathbb Z^d\cap B(x,2r).
+\]
+
+\begin{proposition}\label{pr:capacity}
+Fix a demon, an integer $K\ge0$, and $u\ge1$. Consider the histories
+\[
+ S_{j,t}=S_j\cup
+ \bigl(\overline B(o,4R)\cap\overline B(V_j^{\mathrm{demon}},t)\bigr),
+ \qquad j\ge0,\quad 0\le t\le\rho_{j+1},
+\]
+for which the first $j$ steps contain at most $K$ discoveries in $B(o,R)$. For $A=S_{j,t}$,
+\begin{enumerate}
+\item With probability at least $1-C(1+\log(2+|B(x,3r)|))e^{-u}$,
+\[
+ \EscCap(A)\le C m(1+K/H+u)(1+\log(2+|B(x,3r)|)).
+\]
+\item With probability at least $1-e^{20d\log(2d)}\log(2r)e^{-u}$,
+\[
+ \widehat{\EscCap}(A)\le e^{20d\log(2d)}m(1+K/H+u)\log(2r).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose a search starts from $c$ with history $S$. For each newly reached $v\in B(o,4R)$, put
+\[
+ A_v=S\cup\bigl(\overline B(o,4R)\cap\overline B(c,|v-c|)\bigr).
+\]
+For \eqref{eq:integralcapacity}, mark $v$ if $v\in B(x,3r)$ and
+$\Pp_v(\Omega_{v,R}(A_v,B(x,3r)))\ge p$. For \eqref{eq:gridcapacity}, mark $v$ if there is a $z\in\Gamma$ with
+\[
+ |v-z|<4,\qquad
+ \Pp_z\bigl(\hat\Omega_{z,R}(A_v,B(x,3r))\bigr)\ge p.
+\]
+
+Select marked points $\zeta_i$ in the following way: $\zeta_1$ is the first marked point, 
+\[
+\zeta_i = \inf \{t\geq \zeta_i +m: V^{\mathrm{demon}}_t \mbox{ is marked}\}.
+\] 
+Let $\mathcal E_i$ be the event that the next selection is more than $H$ steps away (or never occurs) and at least $H/2$ discoveries in $B(o,R)$ occur in the next $H$ steps. We have
+\[
+ \E\bigl(e^{-\one_{\mathcal E_i}}\mid\mathcal F_{\zeta_i}\bigr)
+ \le 1-(1-e^{-1})p\le e^{-p/2}.
+\]
+Since there are at most $K$ discoveries in $B(o,R)$, there are at most $1+\lfloor 2(K+1)/H\rfloor$ occurrence of $A_i$. Iterating the conditional estimate over $n$ selections gives
+\begin{equation}\label{eq:capselections}
+ \Pp\bigl(\text{$n$ mark points occur}\bigr)
+ \le \exp\bigl(1+\lfloor 2(K+1)/H\rfloor-pn/2\bigr).
+\end{equation}
+
+Let $M_p$ count marked discoveries and let $V_p$ be the volume marked on first exposure. By the Poisson law, we see that
+\[
+ \exp\bigl\{\theta\, M_p+(1-e^\theta)V_p\bigr\}.
+\]
+is a martingale. The maximal inequality with $\theta=-1$ therefore gives
+\begin{equation}\label{eq:marks}
+ \Pp\bigl(\text{at some search radius }(1-e^{-1})V_p-M_p>u\bigr)\le e^{-u}.
+\end{equation}
+
+Take $n=\lceil 2(1+2K'/H+u)/p\rceil$ in \eqref{eq:capselections}. Together with \eqref{eq:marks} and the bound of $m$ marks per selection, this gives, except on an event of probability at most $2e^{-u}$,
+\begin{equation}\label{eq:caplevel}
+ p(1+M_p+V_p)\le 32m(1+K/H+u)
+\end{equation}
+at every completed step with at most $K+1$ discoveries in $B(o,R)$. Completing a search begun with at most $K$ discoveries in $B(o,R)$ adds at most one more. Both $M_p$ and $V_p$ increase with the search radius, so \eqref{eq:caplevel} holds at every radius in the proposition.
+
+Fix one of these histories $A$. The escape probability decreases as the forbidden history increases. Thus almost every $v\in A\cap B(x,3r)$ with $\Pp_v(\Omega_{v,R}(A,B(x,3r)))\ge p$ was marked at its first exposure, since $A_v\subset A$ at that radius. The level set in \eqref{eq:integralcapacity} therefore has volume at most $V_p$.
+
+For \eqref{eq:gridcapacity}, consider a summand of size at least $p$, indexed by $z\in\Gamma\cap A^{+1}$. Some searched ball meets $B(z,1.1)$ within $A$. Write $c$ for its center. If $|c-z|<4$, then $c\in B(o,4R)$, since $B(z,4)\subset B(o,4R)$. Thus $c$ is either the initial center or a previous discovery. In the latter case $z$ witnessed a mark at the discovery of $c$, by monotonicity in the history. If $|c-z|\ge4$, move $5/2$ units from $z$ toward $c$. The ball of radius $1/4$ about the resulting point lies in $B(z,4)$ and in the searched ball, whose radius is at least $|c-z|-1.1$. This smaller ball lies in $B(o,4R)$, and almost every point in it was marked on first exposure with witness $z$.
+
+A point belongs to at most $(1+16\sqrt d)^d$ of the balls $B(z,4)$, by counting grid coordinates, and a ball of radius $1/4$ contains a cube of volume $(2\sqrt d)^{-d}$. Counting the grid points charged to a center and integrating over the smaller balls gives
+\[
+ \#\bigl\{z\in\Gamma\cap A^{+1}:
+ \Pp_z\bigl(\hat\Omega_{z,R}(A,B(x,3r))\bigr)\ge p\bigr\}
+ \le (34d)^d(1+M_p+V_p).
+\]
+
+Finally, take $p=1/2,1/4,\ldots$, stopping at the first level for which $p\,\#\Gamma\le1$. The grid summands at or below this last level contribute at most one in total. At each level $p$, the summands in $(p,2p]$ contribute at most $2p$ times the number of summands of size at least $p$. Summing the level bounds and taking a union bound over their exceptional events proves the second assertion.
+\end{proof}
+
+\section{No heavy balls before \texorpdfstring{$\tspend$}{the spending time}}\label{sec:spatialbase}
+In this section we prove the induction basis for $\Htwo$.
+\begin{proposition}[First relaxed windows]\label{prop:basewindows}
+	$\Htwo$ holds for all $T\leq N$.
+\end{proposition}
+Put $b=R/1000$.
+Recall that $\tspend$ is the time of the $\lceil R^2(\log R)^3\rceil$-th discovery in $B(o,R)$. Consider two families of balls $\Lambda=B(x,s)$. For the small balls $\mathcal Q_{\rm s}$, take
+\[
+ |x-o|\le R+4R/d,\qquad s_0\le s\le2e^{Ad},\qquad a_\Lambda=10^{-4}.
+\]
+For the large balls $\mathcal Q_{\rm l}$, take
+\[
+ x\in \overline B(o,3R),\qquad e^{Ad}\le s\le b,\qquad a_\Lambda=e^{-C_0d}.
+\]
+In each family take a maximal $s_0/50$-separated set of centers. Starting at the lower endpoint, double the radius successively and include the upper endpoint as the last radius. 
+Given $a_\Lambda>0$, we say that $\Lambda$ is \emph{heavy at $\eta$} if $M_\eta(\Lambda)\ge a_\Lambda s^6$. Its first heavy time is
+\[
+\tau_{\rm heavy}(\Lambda)=\inf\{\eta:M_\eta(\Lambda)\ge a_\Lambda s^6\},
+\qquad \inf\varnothing=\infty .
+\]
+Put
+\[
+ \mathcal Q=\mathcal Q_{\rm s}\sqcup\mathcal Q_{\rm l},\qquad
+ \tau_{\rm heavy}=\min_{\Lambda\in\mathcal Q}\tau_{\rm heavy}(\Lambda).
+\]
+
+\begin{proposition}[No heavy balls]\label{pr:basenoheavy}
+There are absolute $C_0,A\ge1$ such that, for sufficiently small $\alpha>0$ and all sufficiently large $d$, the following holds. Let $R$ be an integer satisfying
+\[
+ e^{2Ad}\le R,\qquad 100R^2\le N.
+\]
+For every $o\in\R^d$ and every admissible demon in $B(o,4R)$,
+\[
+\Pp\bigl(\tau_{\rm heavy}<\infty,\ \tau_{\rm heavy}\le\tspend\bigr)
+          \le e^{-2(\log R)^2}.
+\]
+\end{proposition}
+
+\subsection{Overlap at a cut and last exit from a fixed history}\label{subsec:baseoverlap}
+For an ordinary walk $W$ started with empty history, write
+\[
+ B_i=B(W_{i-1},|W_i-W_{i-1}|),\qquad P_t=\bigcup_{i=1}^t B_i.
+\]
+Let $\mathcal R_t$ be the regularity event of Lemma~\ref{le:basetransfer}.
+
+\begin{lemma}[Overlap at a cut]\label{le:fixedcutoverlap}
+Let $0\le t\le S\le N$. On $\mathcal R_t$, for every $q\ge1$,
+\begin{equation}\label{eq:basecutoverlap}
+ \Pp\!\left(\mathcal R_S,\ 
+ \left|P_t\cap\bigcup_{t<i\le S}B_i\right|>2q
+ \,\middle|\,\mathcal F_t\right)\le e^{-cdq}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a regular prefix through time $l\le S$. For $z\notin P_l$, the lens estimate of Lemma~\ref{le:sparse} gives
+\begin{equation}\label{eq:basecutlens}
+ |B(z,1.05a_d)\cap P_l|\le (1+3^4e^{h_1d})(1.05\sqrt3/2)^d\le e^{-cd}.
+\end{equation}
+Indeed, every contributing search ball has its center in $B(z,3a_d)$.
+
+Start a fresh walk $X$ at $W_l$. For the first $m_0=d^{100}$ steps use \eqref{eq:basecutlens}, the one-step density bound, and the jump bound of Proposition~\ref{pr:base}. For $j>m_0$, use the return estimate of Proposition~\ref{pr:base} on $\{|X_j-W_l|\le a_dj^{1/4}\}$ and sum the spherical caps of the old balls on the remaining radii. We get
+\[
+ \begin{aligned}
+ \Pp_{W_l}\bigl(X_j\in P_l\text{ for some }1\le j\le S-l\bigr)
+ &\le m_0e^{-cd}+e^{-\log^8(4N)}\\
+ &\quad+\sum_{m_0<j\le S-l}
+ \left(j^{-d/8}+e^{h_1d}C^d j^{-(d-5)/4}\right)\le e^{-cd}.
+ \end{aligned}
+\]
+Now let $V=\bigcup_{l<i\le S}B_i$ for the actual continuation. Fill $P_l$ with an independent unit Poisson process. Conditional on $\mathcal F_l$, the filled configuration gives a fresh walk from $W_l$. Given the continuation, a filling point lies in $V$ with probability $1-e^{-|P_l\cap V|}$. The first search containing such a point gives a landing in $P_l$. Hence
+\begin{equation}\label{eq:overlapunit}
+ (1-e^{-1})\Pp\bigl(|P_l\cap V|\ge1\mid\mathcal F_l\bigr)
+ \le e^{-cd}\qquad\text{on }\mathcal R_l.
+\end{equation}
+
+Fix the original cut $t$, and put $O_l=|P_t\cap\bigcup_{t<i\le l}B_i|$. By \eqref{eq:basecutlens}, each increment of $O_l$ is less than one while the path is regular. At the first crossing of $2k$, therefore, $O_l<2k+1$. To cross $2k+2$, the continuation must search at least one further unit of $P_t\subseteq P_l$. Iterating \eqref{eq:overlapunit} at these crossings, up to the first loss of regularity, gives
+\[
+ \Pp(\mathcal R_S,\ O_S>2q\mid\mathcal F_t)\le e^{-cd\lfloor q\rfloor}.
+\]
+Since $\lfloor q\rfloor\ge q/2$ for $q\ge1$, this proves \eqref{eq:basecutoverlap}.
+\end{proof}
+
+Fix a closed history $F$ and a ball $B(x,s)$. Put
+$t_*=\left\lfloor s^2/4096d\right\rfloor$ .
+Let $t_*<m<H/2$, with $H$ even and $S=t_*+H\le N$. For a fresh walk from $v\in E=F\cap B(x,s+3a_d+3)$, let $G_{m,H}$ be the event
+\begin{equation}\label{eq:baseroute}
+ \begin{aligned}
+ W_i&\in B(x,2s) &&(0\le i\le t_*),\\
+ W_i&\notin F &&(t_*<i\le S),\\
+ W_i&\notin B(x,2s) &&(m\le i\le S),\\
+ W_i&\in B(o,R) &&(H/2\le i\le S),\\
+ B_i&\subset B(o,4R) &&(1\le i\le S).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}[Last exit]\label{le:baselastexit}
+Suppose $\Pp_v(G_{m,H})\ge g>0$ for every $v\in E$. If $k\ge1$ satisfies
+\[
+ e^{-\log^8(4N)}+(t_*+1)e^{-cdk}\le g/2,
+\]
+then the integral capacity \eqref{eq:integralcapacity} satisfies
+\begin{equation}\label{eq:unbuflower}
+ |F\cap B(x,s+3a_d+3)|\le 2g^{-1}(t_*+1)e^{2k}\EscCap(F).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let
+\[
+ G_k=G_{m,H}\cap\bigcap_{t=0}^{t_*}
+ \left\{\left|P_t\cap\bigcup_{t<i\le S}B_i\right|\le2k\right\}.
+\]
+By Proposition~\ref{pr:base} and Lemma~\ref{le:fixedcutoverlap},
+\[
+ \Pp_v(G_k)\ge g-e^{-\log^8(4N)}-(t_*+1)e^{-cdk}\ge g/2.
+\]
+On $G_k$, the last visit $\theta=\max\{0\le i\le S:W_i\in F\}$ satisfies
+\[
+ 0\le\theta\le t_*,\qquad W_\theta\in F\cap B(x,2s).
+\]
+Fix a deterministic $t\le t_*$. On $G_k\cap\{\theta=t\}$, the segment from $t$ through $t+H$ satisfies the escape conditions of Section~\ref{sec:protected}. Given the continuation, refilling $P_t$ preserves this segment with probability at least
+\[
+ \exp\!\left[-\left|P_t\cap\bigcup_{t<i\le t+H}B_i\right|\right]\ge e^{-2k}
+ \qquad\text{on }G_k.
+\]
+Consequently, with $f(z)=\one_{\{z\in F\cap B(x,2s)\}}\Pp_z(\Omega_{z,R}(F,B(x,2s)))$,
+\[
+ e^{-2k}\Pp_v(G_k,\theta=t\mid\mathcal F_t)\le f(W_t).
+\]
+By translation invariance,
+\[
+ \int_E\E_v f(W_t)\,dv
+ =\E_0\int_{E+W_t} f(z)\,dz\le\EscCap(F).
+\]
+Summing over $0\le t\le t_*$ gives
+\[
+ e^{-2k}(g/2)|E|\le(t_*+1)\EscCap(F).\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{pr:basenoheavy} and the first relaxed windows}\label{subsec:basemass}
+
+\begin{lemma}\label{le:basemass}
+For every $\Lambda\in\mathcal Q$,
+\[
+ \Pp\bigl(\tau_{\rm heavy}(\Lambda)<\infty,\
+          \tau_{\rm heavy}(\Lambda)\le\tau_{\rm heavy}\wedge\tspend\bigr)\le e^{-(\log R)^3}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $\Lambda=B(x,s)$ and put $t_*=\lfloor s^2/(4096d)\rfloor$. For a small ball $\Lambda\in\mathcal Q_{\rm s}$, take
+\[
+ m=\lceil40s^2\rceil,\qquad H=2\lceil R^2/d^2\rceil,\qquad g=c.
+\]
+For a large ball $\Lambda\in\mathcal Q_{\rm l}$, take
+\[
+ m=\lceil40s^2/d\rceil,\qquad H=2\lceil R^2/d\rceil,\qquad g=e^{-Bd}.
+\]
+In both cases $t_*<m<H/2$ and $H+t_*\le N$.
+
+Let $Y_t=v+(\beta_N/\sqrt d)\widetilde B_t$, where $\widetilde B$ is standard Brownian motion. Let $\mathcal B_{m,H}$ be the event:
+\begin{equation}\label{eq:basebrownianroute}
+ \begin{aligned}
+ |Y_j-x|&\le3s/2                &&(0\le j\le t_*),\\
+ Y_j&\in\overline B(o,3R+b/4)    &&(t_*<j\le H+t_*),\\
+ |Y_j-x|&\ge4s                  &&(m\le j\le H+t_*),\\
+ |Y_j-o|&\le R-2R/d             &&(H/2\le j\le H+t_*).
+ \end{aligned}
+\end{equation}
+By Lemmas~\ref{le:basesmallescape} and~\ref{le:baselargeescape},
+\begin{equation}\label{eq:basebrownianlower}
+ \inf_{v\in B(x,s+3a_d+3)}\Pp_v(\mathcal B_{m,H})\ge g.
+\end{equation}
+
+Fix $n\ge1$. Let $F$ be the history swept through $\tau_n=\tau_{\rm heavy}\wedge\tspend\wedge n$, and put
+\[
+ E=F\cap B(x,s+3a_d+3).
+\]
+Before $\tau_{\rm heavy}$, every ball in $\mathcal Q$ has mass below its threshold. A discovery adds at most one. At first contact with $\overline B(o,4R)$, a growing search ball adds at most one point to the swept set. Thereafter the volume of its unit enlargement varies continuously. Thus
+\begin{equation}\label{eq:basestoppedmass}
+ M_{\tau_n}(\Lambda')\le a_{\Lambda'}\rho^6+1+|B(0,1)|
+ \qquad\bigl(\Lambda'=B(y,\rho)\in\mathcal Q\bigr).
+\end{equation}
+
+Fix $v\in E$ and put $F'=F\cap\overline B(o,3R+b/2)$. For $\rho\ge1$, let $\rho'=\max\{e^{Ad},s,\rho+2\}$. If $\rho'\le b/10$, there is a ball of radius at most $8\rho'$ in the large family which contains $(F')^{+1}\cap B(v,\rho)$. If $\rho'>b/10$, cover $\overline B(o,3R+b/2+1)$ by $C^d$ large-family balls of radius $b<10\rho'$. Since $(F')^{+1}\subset F^{+1}$, \eqref{eq:basestoppedmass} gives
+\begin{equation}\label{eq:baselocalgrowth}
+ |(F')^{+1}\cap B(v,\rho)|\le C^d\max\{e^{Ad},s,\rho+2\}^6 .
+\end{equation}
+Take $L=\sqrt{t_*+1}$. Since $s\le64\sqrt d\,L$ and $\log L\ge hd/2$, the right-hand side of \eqref{eq:baselocalgrowth} is at most $\rho^{d/4}$ for every $\rho\ge L$ in sufficiently large dimension. By Lemma~\ref{le:latevisits} and $H+t_*\le N$,
+\begin{equation}
+\label{eq:hittinghistory}
+ \Pp_v\bigl(W_j\in F'\text{ for some }t_*<j\le H+t_*\bigr)
+\le L^{-cd}\le e^{-chd^2}.
+\end{equation}
+Couple the fresh walk from $v$ to $Y$ by Proposition~\ref{pr:base}. With probability at least $1-Ce^{-c(\log t_*)^2}$,
+\[
+ |W_j-Y_j|\le\max\{t_*,j\}^{2/5}\qquad(0\le j\le H+t_*).
+\]
+With this coupling, on $\mathcal B_{m,H}$ we get
+\[
+\begin{aligned}
+W_i&\in B(x,2s) &&(0\le i\le t_*),\\
+W_i&\notin B(x,2s) &&(m\le i\le S),\\
+W_i&\in B(o,R) &&(H/2\le i\le S),\\
+B_i&\subset B(o,4R) &&(1\le i\le S).
+\end{aligned}
+\]
+Combining \eqref{eq:basebrownianlower} and \eqref{eq:hittinghistory}, we get
+\[
+ \inf_{v\in E}\Pp_v(G_{m,H})\ge g/2.
+\]
+Taking $k=\lceil C(1+B+d^{-1}\log(2s))\rceil$ in Lemma~\ref{le:baselastexit}, we obtain
+\begin{equation}\label{eq:baselocalvolume}
+ |E|\le Cg^{-1}s^{2+C/d}\EscCap(F).
+\end{equation}
+
+By $\tau_n$ there have been at most $\lceil R^2(\log R)^3\rceil$ discoveries in $B(o,R)$. For either choice of $H$,
+\[
+ \frac{\lceil R^2(\log R)^3\rceil}{H}\le Cd^2(\log R)^3.
+\]
+Applying Proposition~\ref{pr:capacity} and the Poisson discovery bound at level $4(\log R)^3$, we get
+\begin{equation}\label{eq:basecapupper}
+ \begin{aligned}
+ \EscCap(F)&\le C m d^2(\log R)^3\bigl(1+\log(2+|B(x,2s)|)\bigr),\\
+ N_{\tau_n}\bigl(B(x,s+3a_d+3)\bigr)&\le(e-1)|E|+4(\log R)^3
+ \end{aligned}
+\end{equation}
+except with probability
+\[
+ C\bigl(1+\log(2+|B(x,2s)|)\bigr)e^{-4(\log R)^3}\le e^{-(\log R)^3}.
+\]
+Finally, we claim that
+\begin{equation}
+\label{eq:neighborhood-volume}
+|F^{+1}\cap B(x,s)|
+\le(1+a_d^{-1})^d\left(|E|+N_{\tau_n}\bigl(B(x,s+3a_d+3)\bigr)+1\right).
+\end{equation}
+Indeed, For each search ball \(B(c,r)\) contributing to \(F^{+1}\cap B(x,s)\), consider two cases.
+If \(r<a\), its unit enlargement lies in \(B(c,a+1)\), and \(|c-x|<s+a+1\). Thus \(c\) is the initial position or a discovery in \(B(x,s+3a+3)\).
+If \(r\ge a\), project each contributing point \(z\) onto \(\overline B(c,r-a)\). Its projection \(y\) satisfies
+\[
+|z-y|\le a+1,\qquad B(y,a)\subset B(c,r)\cap B(x,s+2a+1)\subset E.
+\]
+Let \(Y\) collect the centers \(c\) from the first case and \(y\) from the second. Contracting each nearest-center cell towards its center by \(a/(a+1)\) gives
+\[
+\left|\bigcup_{y\in Y}B(y,a+1)\right|
+\le (1+a^{-1})^d\left|\bigcup_{y\in Y}B(y,a)\right|.
+\]
+The larger balls cover \(F^{+1}\cap B(x,s)\). The smaller balls lie in \(E\), apart from at most \(N_{\tau_n}(B(x,s+3a+3))+1\) balls of volume one. This justifies the claim.
+
+Combining \eqref{eq:neighborhood-volume} with \eqref{eq:baselocalvolume} and \eqref{eq:basecapupper}, and using $m\le Cs^2$, gives
+\[
+ M_{\tau_n}(\Lambda)\le Ce^{C\sqrt d}g^{-1}s^{4+C/d}(d\log R)^6.
+\]
+Since $\log R\le Ce^{\alpha d}$ and $\alpha\ll h$, the last bound is strictly less than
+\[
+ a_\Lambda s^6=
+ \begin{cases}
+ 10^{-4}s^6,&\Lambda\in\mathcal Q_{\rm s},\quad s\ge e^{hd},\\
+ e^{-C_0d}s^6,&\Lambda\in\mathcal Q_{\rm l},\quad s\ge e^{Ad}.
+ \end{cases}
+\]
+Consequently, for every $n\ge1$,
+\[
+ \Pp\bigl(\tau_{\rm heavy}(\Lambda)\le\tau_n\bigr)
+ =\Pp\bigl(M_{\tau_n}(\Lambda)\ge a_\Lambda s^6\bigr)
+ \le e^{-(\log R)^3}.
+\]
+Letting $n\to\infty$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:basenoheavy}]
+If $\tau_{\rm heavy}<\infty$ and $\tau_{\rm heavy}\le\tspend$, then $\tau_{\rm heavy}(\Lambda)=\tau_{\rm heavy}$ for some $\Lambda\in\mathcal Q$. By Lemma~\ref{le:basemass} and $\log|\mathcal Q|\le Cd\log(dR)$,
+\begin{align*}
+ \Pp\bigl(\tau_{\rm heavy}<\infty,\ \tau_{\rm heavy}\le\tspend\bigr)
+ &\le \sum_{\Lambda\in\mathcal Q}
+       \Pp\bigl(\tau_{\rm heavy}(\Lambda)<\infty,\
+                 \tau_{\rm heavy}(\Lambda)\le\tau_{\rm heavy}\wedge\tspend\bigr)\\
+ &\le |\mathcal Q|e^{-(\log R)^3}\le e^{-2(\log R)^2}.\qedhere
+\end{align*}
+\end{proof}
+
+
+\begin{proof}[Proof of Proposition \ref{prop:basewindows}]
+Throughout this proof we work on the event that no ball of $\mathcal Q$ becomes heavy at any finite stage through $\tspend$. We claim that at every such stage $\eta$,
+\begin{equation}\label{eq:baseallballs}
+ M_\eta(B(w,r))\le r^6
+ \qquad\bigl(|w-o|\le R+R/d,\ s_0\le r\le R\bigr).
+\end{equation}
+For $r\le e^{Ad}$, take a center of $\mathcal Q_{\rm s}$ within $s_0/50$ of $w$ and round $r+s_0/50$ up to the next radius. The resulting ball contains $B(w,r)$ and has radius at most $3r$. For $e^{Ad}\le r\le b/4$, do the same in $\mathcal Q_{\rm l}$. The respective bounds are
+\[
+ 10^{-4}(3r)^6<r^6,\qquad e^{-C_0d}(3r)^6<r^6.
+\]
+For $r>b/4$, cover $B(w,r)\subset \overline B(o,3R)$ by $C^d$ balls of radius $b$ in $\mathcal Q_{\rm l}$ and use $C^de^{-C_0d}b^6\le r^6$. This proves \eqref{eq:baseallballs}.
+
+A search from $w\in B(o,R+R/d)$ reaching radius $4s_0$ is therefore impossible since
+\[
+ M_\eta(B(w,s_0))\ge |B(w,s_0)|=(s_0/a_d)^d>s_0^6.
+\]
+Since the admissible cutoff is at least the distance to $B(o,4R)^c$, such a step must discover a point within $4s_0$.
+
+Now fix $V_u^{\demon}\in B(o,R)$ with $u+L\le\tspend$. Since $4s_0 \lceil R^\epsilon\rceil<R/d$, induction gives
+\[
+ |V_{u+i}^{\demon}-V_{u+i-1}^{\demon}|\le4s_0,\qquad
+ |V_{u+i}^{\demon}-o|\le R+4is_0<R+R/d<2R\qquad(1\le i\le \lceil R^\epsilon\rceil ).
+\]
+Applying \eqref{eq:baseallballs} at $w=V_{u+i}^{\demon}$ and $\eta=u+i$ shows that every time before $N$ is $R$-relaxed.
+\end{proof}
+
+
+\section{Comparing two walks at a relaxed time}\label{sec:joins}
+Let $T>N$. Assume \Hone\ and \Htwo\ at all time before $T$. Put $R=\lfloor\sqrt T/10\rfloor$ and $r=\lceil R^\delta\rceil$. For $r\le s\le R/1000$ and $\ell=s^\gamma$, we have
+\begin{equation}\label{eq:room}
+ \log R\ge\tfrac13 e^{\alpha d},\qquad
+ \log s\ge\delta\log R,\qquad \log\ell\ge\gamma\delta\log R .
+\end{equation}
+
+\subsection{Concatenation}\label{subsec:concatenation}
+\begin{proposition}\label{pr:join}
+Let $n\le T$, and fix a deterministic cut $0\le u\le n$. Let $W^{(u)}$ be the fresh walk started at the origin on the proposal clouds after $u$. Then
+\begin{equation}
+\label{eq:concatenation1}
+\Pp\!\left(\max_{0\le j\le n-u}
+|W_{u+j}-W_u-W^{(u)}_j|>n^{2\epsilon}\right)\le Ce^{-c\log^2 n}.
+\end{equation}
+Moreover, for each fixed $K>0$, if $u\le T$ and $\log u\ge d^{-K}e^{\alpha d}$, then
+\begin{equation}
+\label{eq:concatenation2}
+\Pp\!\left(\exists\,0\le j\le T-u:
+|W_{u+j}-W_u-W^{(u)}_j|>2(u+j)^{3\epsilon}\right)\le Ce^{-c\log^2 u}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $n\le N$ apply Proposition~\ref{pr:base}. Suppose $n>N$ and put
+\[
+ b=\lfloor\sqrt n/30\rfloor,\qquad K=\lceil b^\epsilon\rceil.
+\]
+We use \Htwo\ at radius $b$, whose index $100b^2$ is strictly less than $n$. We first explain how this gives ordinary-walk landings satisfying $M_j(B(W_j,s))\le s^6$ at \emph{every} radius $s\ge s_0$.
+
+By the gamma law in Section~\ref{sec:walk}, $G_{2n}\le4n$ except with probability $e^{-cn}$. On this event every search radius through $2n$ is at most $a_d(4n)^{1/d}$ by \eqref{eq:gamma}, so every possible window start through time $n$ lies in $B(0,n^2)$. Cover this deterministic ball by at most $(Cn^2/b)^d$ balls $B(c,b)$. For each $c$ the ordinary walk induces an admissible demon in $B(c,4b)$ on the same query clock. Give this demon the exterior Poisson configuration as its seed and take the distance to the nearest remaining exterior point as its cutoff. A miss then places its next center at that point. Since $n+K\le2n<\lceil b^2(\log b)^3\rceil$, every window starting by $n$ fits before the spending time of its covering ball. Summing the \Htwo\ exceptions over the cover costs at most
+\[
+ (Cn^2/b)^d e^{-(\log b)^2}\le e^{-c(\log n)^2}.
+\]
+In each such window the demon supplies more than $K/2$ $b$-relaxed landings in $B(c,2b)$ and bounds every jump by $4\max\{s_0,\lceil b^\delta\rceil\}$. At each of these landings $w$, the full and protected masses in $B(w,s)$ agree for $s_0\le s\le b$, because $B(w,s+1)\subset B(c,4b)$.
+
+For $s>b$ a single bound on the whole history suffices. If $\rho_i$ is the radius of the $i$-th search, its ball has volume $v_d\rho_i^d\le G_{2n}\le4n$. Enlarging each search ball by one and counting all discoveries gives, for $j\le2n$,
+\[
+ |F_j^{+1}|+j
+ \le \sum_{i=1}^j v_d(\rho_i+1)^d+j
+ \le 2n\,2^{d-1}(4n+v_d)+2n
+ \le b^6 .
+\]
+The last inequality uses $b\asymp\sqrt n$ and $n>N$. Thus $M_j(B(w,s))\le b^6\le s^6$ for every $s>b$. Below, a relaxed time of an ordinary walk means a time satisfying the mass tests at all radii $s\ge s_0$. Applying the window estimate to $W$ and to the fresh walk $W^{(u)}$ and taking a union bound gives the jump bound and more than $K/2$ relaxed times per window for both walks, except with probability $Ce^{-c(\log n)^2}$.
+
+For $j\le u$ put $\widetilde W_j=W_j$, and for $j>u$ put $\widetilde W_j=W_u+W^{(u)}_{j-u}$. Let $\mathcal F_j$ be the filtration generated by the first $j$ proposal clouds. Set $\zeta_0=u$. For $i\ge1$, define stopping times
+\[
+\begin{aligned}
+	\eta_i=\inf\{\,\zeta_{i-1}<j\le n:\;&j\text{ is relaxed for }W,\
+	j-u\text{ is relaxed for }W^{(u)}\,\},\\
+	\zeta_i=\inf\{\,\eta_i<j\le n:\;&W_j-W_{\eta_i}\ne
+	\widetilde W_j-\widetilde W_{\eta_i}\,\}.
+\end{aligned}
+\]
+On $\{\eta_i\le n\}$, freeze the two histories at their respective tips. Start a fresh ordinary walk on the relative proposals after $\eta_i$, translating its starting point to each tip in turn. Since both tips are relaxed at all radii, Lemma~\ref{le:relaxedavoidance} bounds by $o_d(1)$ the conditional probability of a fresh landing in either specified history through lag $n-\eta_i$. The return estimates required by the lemma are available since $\eta_i\ge1$ and $n-\eta_i<T$. A union bound over the two histories costs $2o_d(1)$. If both are avoided, both continuations accept the same fresh displacements at every step. Hence
+\[
+\Pp(\zeta_i\le n\mid\mathcal F_{\eta_i})
+\le \tfrac14\qquad\text{on }\{\eta_i\le n\}.
+\]
+Consequently, if $M=\#\{i\ge1:\zeta_i\le n\}$, then $\Pp(M\ge q)\le4^{-q}$.
+Between $\eta_i$ and $\zeta_i-1$ the two walks have identical increments. On the event that both walks satisfy the window and jump bounds, this gives
+\[
+\max_{j\le n}|W_j-\widetilde W_j|
+\le C\max\{s_0,n^{\delta/2}\}\bigl((M+1)K+M\bigr).
+\]
+Take $q=\lceil C\log^2 n\rceil$. On $M<q$, the right-hand side is at most $n^{2\epsilon}$, and we proved \eqref{eq:concatenation1}.
+
+For \eqref{eq:concatenation2}, apply the \eqref{eq:concatenation1} for $n_i=\min\{2^iu,T\}$, $i\ge1$, stopping when $n_i=T$. For $n_i\le N$, Lemma~\ref{le:basetransfer} with $p=4\log^2(2n_i)$ gives
+\[
+\left\|\max_{j\le n_i-u}|W_{u+j}-W_u-W^{(u)}_j|\right\|_p
+\le(n_i+1)^{1/p}Ca_dp\le Ca_d\log^2(2n_i).
+\]
+The lower bound on $\log u$ absorbs this cost into $n_i^{2\epsilon}$. At the first horizon covering $u+j$, we have $n_i\le2(u+j)$. Summing the exceptional probabilities gives $Ce^{-c\log^2 u}$.
+\end{proof}
+
+
+
+\subsection{Brownian coupling and the return estimate}\label{subsec:browniancomparison}
+Let $M$ be the largest power of two at most $T$, and put
+\[
+ \beta_m^2=\frac1m\E|W_m|^2,\qquad \sigma=\frac{\beta_M}{\sqrt d}.
+\]
+
+\begin{lemma}[Brownian coupling]\label{le:test}
+We have $\sigma\in[0.1,0.4]$, and the following hold.
+\begin{enumerate}
+\item For every $n\leq T$, there is a coupling of the original proposals and a standard Brownian motion $B$ such that
+\begin{equation}
+\label{it:testfixed} 
+\Pp\!\left(\max_{j\le n}|W_j-\sigma B_j|>n^{0.46}\right)
+\le Ce^{-c\log^2 n}.
+\end{equation}
+\item For every $2S<T$, there is one coupling through $S$ of a fresh walk and a standard Brownian motion $B$ such that, for each fixed $K>0$ and every $2\le u\le S$ with $\log u\ge d^{-K}e^{\alpha d}$,
+\begin{equation}
+\label{it:testuniform} 
+\Pp\!\left(\exists\,j\le S:\ |W_j-\sigma B_j|>C\max\{u,j\}^{0.48}\right)
+\le Ce^{-c\log^2 u}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first compare the variances. 
+Since $W_m$ and $W^{(m)}_m$ are independent and centered,
+\begin{equation}\label{eq:beta}
+ \sqrt{2m}\,|\beta_{2m}-\beta_m|
+ \le\|W_{2m}-W_m-W^{(m)}_m\|_2 \qquad(2m\le T).
+\end{equation}
+Sum over dyadic $m$, using Lemma~\ref{le:basetransfer} through $N$, we have
+\[
+ \begin{aligned}
+ |\beta_M-\beta_b|&\le C(a_d+b^{2\epsilon})b^{-1/2}
+                  &&(b\le M,\ b\text{ dyadic}),\\
+ |\beta_M-\beta_N|&\le CN^{2\epsilon-1/2}.
+ \end{aligned}
+\]
+Proposition~\ref{pr:base} now gives $\sigma\in[0.1,0.4]$. For arbitrary $m\le T$, decompose $[0,m]$ into decreasing dyadic blocks. The variances of the fresh displacements add, and the sum of the $L^2$ errors at the cuts is at most $C(a_d+m^{2\epsilon})\log(2m)$. Hence
+\[
+ \E|W_m|^2\le Cdm\qquad(m\le T).
+\]
+
+Now we prove \eqref{it:testfixed}. If $n\leq N$ we conclude by Lemma \ref{le:basehorizon}. Fix $N<n\le T$, and put
+\[
+ b=2^{\lfloor(3/4)\log_2 n\rfloor},\qquad
+ k=\lfloor n/b\rfloor,\qquad h=2^{\lfloor(\log_2 n)/16\rfloor}.
+\]
+We first claim that a fresh block of length $b$ satisfies
+\begin{equation}\label{eq:blockmax}
+ \Pp\!\left(\max_{j\le b}|W_j|>Cd^2\sqrt b\,\log^3(2n)\right)
+ \le Ce^{-c\log^2 n}.
+\end{equation}
+Bisect the block down to intervals of length $h$ and get $V^{(h)}_j$. By Proposition~\ref{pr:join} and Hoeffding's inequality, with probability at least $1-Ce^{-c\log^2 n}$
+\[
+\max_{j\leq n}|W_j-V^{(h)}_j| \leq C d^2 \sqrt{b}\log (2n).
+\]
+For $V^{(h)}$, by Bernstein;s inequality, with probability at least $1-Ce^{-c\log^2 n}$
+\[
+\max_{j\leq n}|V^{(h)}_j| \leq  Cd\sqrt b\,\log(2n)+C\sqrt d\,a_dh^2\log^2(2n),
+\]
+combining these two inequalities, we get \eqref{eq:blockmax}.
+Let $X_i$ be the fresh endpoint of the $i$th full block. Set
+\[
+ D=Cd^2\sqrt b\,\log^3(2n),\qquad
+ \widehat X_i=X_i\one_{\{|X_i|\le D\}},\qquad
+ \widehat\beta_b=b^{-1/2}\|\widehat X_i\|_2.
+\]
+By \eqref{eq:blockmax}, all $k$ endpoints agree with their truncations with probability at least $1-Ce^{-c\log^2 n}$. Moreover, by \eqref{eq:gamma},
+\[
+ |\beta_b-\widehat\beta_b|
+ \le b^{-1/2}\|X_1\|_4\,\Pp(|X_1|>D)^{1/4}\le n^{-2}.
+\]
+Apply Lemma~\ref{le:radialcoupling} to the independent rotation-invariant vectors $\widehat X_i$ with $p=4\log^2(2n)$. We get that with probability at least $1-Ce^{-c\log^2 n}$,
+\[
+ \max_{\ell\le k}\left|\sum_{i=1}^{\ell}\widehat X_i
+      -\frac{\widehat\beta_b}{\sqrt d}B_{\ell b}\right|
+ \le Ck^{1/4}p^{3/2}D\le Cd^2\log^6(2n)\,n^{7/16}.
+\]
+At each block start $ib<n$, Proposition~\ref{pr:join} gives
+\[
+ \max_{j\le\min\{b,n-ib\}}
+ |W_{ib+j}-W_{ib}-W^{(ib)}_j|\le n^{2\epsilon}
+\]
+Therefore, we conclude \eqref{it:testfixed}.
+
+\smallskip
+For \eqref{it:testuniform},
+On $[0,N]$ take the coupling of Lemma~\ref{le:basehorizon}. On the successive intervals $[m,2m]$, $m=N,2N,\ldots$, take independent couplings of fresh walks of length $m$, using \eqref{it:testfixed}. Using a union bound over dyadic scales and we may finish the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:currentreturn}
+Under the earlier induction hypotheses, \Hone\ holds at $T$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{it:testfixed} with $n=T$. Since $\sigma\ge0.1$,
+\[
+ \begin{aligned}
+ \Pp(|W_T|\le T^{1/4})
+ &\le \Pp(|W_T-\sigma B_T|>T^{0.46})
+     +\Pp(|\sigma B_T|\le T^{1/4}+T^{0.46})\\
+ &\le Ce^{-c\log^2 T}+(CT^{-0.04})^d\\
+ &\le T^{-10}
+ \end{aligned}
+\]
+for all sufficiently large $d$.
+\end{proof}
+
+\section{The cost of a heavy ball}\label{sec:heavy}
+Assume \Hone\ and \Htwo\ at the earlier indices as in Section~\ref{sec:joins}, $R=\lfloor\sqrt T/10\rfloor$ and $r=\lceil R^\delta\rceil$.
+
+\subsection{Entering a tangent ball}\label{subsec:tangententrance}
+\begin{lemma}[Entrance into a tangent ball]\label{le:entrance}
+Let $A$ be closed, $y\notin A$, and $\rho=\dist(y,A)$. Let $f\in A$ satisfy $|y-f|=\rho$, and let $|z-f|\le1/4$. Suppose
+\[
+ B(y,3\rho+4)\subset B(o,4R)^{-5},\qquad
+ \log\rho\ge d^{-K_0}e^{\alpha d}
+\]
+for some fixed $K_0>0$. Put $m=\lceil\rho^2\rceil$. There are absolute constants $C,a_*>0$ such that the fresh walk from $z$ satisfies
+\[
+ \Pp_z\!\left(
+ W_j\in B(y,\rho-6)\ \text{for }1\le j\le m,\quad
+ W_m\in B(y,\rho/3)
+ \right)\ge e^{-Cd^4}\rho^{-a_*}.
+\]
+On this event every search ball lies in $B(o,4R)^{-5}$.
+\end{lemma}
+\begin{proof}
+Put $e=(y-f)/\rho$ and write $h(x)=\langle x-f,e\rangle$. Force the first $d^4$ jumps to satisfy
+\[
+ |\Delta W_j|\le a_d,\qquad 8\le\langle\Delta W_j,e\rangle\le9,
+ \qquad \Delta W_j=W_j-W_{j-1}.
+\]
+The forcing event has probability at least $e^{-Cd^4}$. Since
+\[
+ |W_j-y|^2=\rho^2-2\rho h(W_j)+|W_j-f|^2,\qquad
+ \max_{j\le d^4}|W_j-f|^2\le C a_d^2d^8=o(\rho),
+\]
+all positive-time endpoints lie in $B(y,\rho-6)$, and $w=W_{d^4}$ has depth $\rho-|w-y|\ge7d^4$. Every forced search ball is disjoint from $B(y,\rho-10d^4)$, since its points have height at most $9d^4+a_d+1/4$.
+
+Fix such a prefix and write $\Pp^*$ for the conditional law. Start a fresh walk $Z$ at $w$ on the subsequent proposals. Put
+\[
+ b_0=32d^4,\qquad b_i=2^ib_0,\qquad t_i=b_i^2,
+\]
+and let $k$ be the largest index with $b_k\le c\rho/d$, for a sufficiently small absolute $c$. Let $S_i$ be the event
+\[
+ Z_j=W_{d^4+j}\in B(y,\rho-6)\quad(0\le j\le t_i),\qquad
+ Z_{t_i}\in B(y,\rho-b_i).
+\]
+
+We first show that, for an absolute $q>0$,
+\begin{equation}\label{eq:entrancestart}
+ \Pp^*(S_0)\ge q.
+\end{equation}
+Through $t_0$ steps, \eqref{eq:baselens} give agreement of the two walks with probability at least $1-O(b_0^4e^{-cd})$. Couple $Z-w$ to $\sigma B$ by Lemma~\ref{le:basehorizon}. Its error through $t_0$ is at most
+\[
+ C a_d b_0^{2/3}\log^6(2t_0)=o(d^4)
+\]
+with probability at least $1-Ce^{-c\log^2 b_0}$. \eqref{eq:entrancestart} then holds by simple Brownian estimates.
+
+Now fix $i<k$, and put $b=b_i$, $u=t_i$, and $v=t_{i+1}-t_i=3b^2$. At the cut $u$ of the fresh walk $Z$, we apply \eqref{eq:concatenation1}. Couple the fresh block by by \eqref{it:testfixed} otherwise. This gives a Brownian motion independent of the proposals through $u$ on the clock of $Z$, with
+\begin{equation}\label{eq:entrancecoupling}
+ \Pp^*\!\left(\max_{j\le v}|Z_{u+j}-Z_u-\sigma B_j|>b/8\right)
+ \le Ce^{-c\log^2 b}.
+\end{equation}
+On $S_i$, by simple Brownian estimates, we get
+\[
+ \Pp^*(S_{i+1})\ge q\,\Pp^*(S_i)-Ce^{-c\log^2 b_i}.
+\]
+Since $b_i=2^ib_0$, induction from \eqref{eq:entrancestart} gives
+\begin{equation}\label{eq:entrancescales}
+ \Pp^*(S_k)\ge q(q/2)^k.
+\end{equation}
+
+Finally, put $v=m-d^4-t_k$. On $S_k$ the segment from $Z_{t_k}$ to $y$ lies in $B(y,\rho-b_k)$. Since $v\asymp\rho^2$ and $b_k\asymp\rho/d$, the tube estimate \eqref{eq:basetube} gives conditional probability at least
+\[
+ \exp\!\left[-C\left(d+\frac{d^2v}{b_k^2}+\frac{\rho^2}{v}\right)\right]
+ \ge e^{-Cd^4}
+\]
+for Brownian motion to follow this segment at constant speed within $b_k/4$.
+Multiplying by the probability of the forced prefix and using \eqref{eq:entrancescales} and $\log\rho\ge d^{-K_0}e^{\alpha d}$, we obtain
+\[
+ \Pp_z\!\left(W_j\in B(y,\rho-6)\ (1\le j\le m),\
+                   W_m\in B(y,\rho/3)\right)
+ \ge e^{-Cd^4}\rho^{-a_*},\qquad a_*=\log_2(2/q).
+\]
+Since $|z-y|\le\rho+1/4$, the endpoint bounds put every search ball in $B(y,3\rho+4)\subset B(o,4R)^{-5}$.
+\end{proof}
+
+\subsection{Ruling out the first heavy ball}\label{subsec:gridlastexit}
+Fix a large monitor $B(x,s)$ with $|x-o|\le3R$ and $r\le s\le b:=R/1000$. Put
+\[
+ \ell=s^\gamma,\qquad t_*=\left\lfloor\frac{s^2}{4096d}\right\rfloor,\qquad
+ m=\left\lceil\frac{40s^2}{d}\right\rceil,\qquad
+ H=2\left\lceil\frac{R^2}{d}\right\rceil,\qquad S=H+t_* .
+\]
+The capacity $\widehat{\EscCap}(A)$ in \eqref{eq:gridcapacity} uses the test ball $B(x,3s)$, the times $m,H$, and the fine grid $\Gamma=(2\sqrt d)^{-1}\mathbb Z^d\cap B(x,2s)$.
+
+\begin{lemma}[Capacity-Volume bound]
+Let $A$ be a closed set, $E=A^{+1}\cap B(x,s)$, and $F=A\cap\overline B(o,3R+b/2)$. Suppose that
+\begin{equation}\label{eq:heavygrowth}
+	|F^{+1}\cap B(v,p)|\le C^d\max\{s,p+2\}^6\qquad(v\in E,\ p\ge1).
+\end{equation}
+Then
+\begin{equation}\label{eq:heavycapacityvolume}
+	|E|\le e^{Cd^4}s^{\,2+\gamma(d+a_*)}\widehat{\EscCap}(A).
+\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+For $v\in E$, let $V$ be a fresh walk from $v$ and let
+\[
+ \theta=\max\{0\le k\le S:V_k\in A^{+\ell}\}.
+\]
+Write
+\[
+ e_j=\ell/2+4(s^2+j)^{3\epsilon},\qquad j\ge0.
+\]
+By Lemma~\ref{le:gridbrownianroute} and \eqref{it:testuniform}, with probability at least $e^{-Cd}$,
+\begin{equation}\label{eq:heavywalkroute}
+ \begin{aligned}
+ |V_k-x|&<3s/2 &&(0\le k\le t_*),\\
+ |V_k-o|&\le3R+b/3 &&(t_*<k\le S),\\
+ |V_k-x|&>3s+5+e_k &&(\lfloor m/2\rfloor\le k\le S),\\
+ \dist(V_k,B(o,R)^c)&>5+e_k &&(\lfloor2H/5\rfloor\le k\le S).
+ \end{aligned}
+\end{equation}
+
+We next use Lemma~\ref{le:latevisits} to exclude late visits to $A$. For $q=2^i(t_*+1)\le S$, $i\ge0$, put $h_q=5+\ell+e_{2q}$. On \eqref{eq:heavywalkroute}, a visit within $\max\{\ell,5+e_k\}$ of $A$ during $q\le k\le\min\{2q-1,S\}$ gives a visit to $F^{+h_q}$, since $h_q=o(b)$. For $p\ge\sqrt q$, take a maximal unit-separated subset of $F\cap\overline B(v,p+h_q+1)$. Its half-unit balls are disjoint, and its balls of radius $h_q+2$ cover $(F^{+h_q})^{+1}\cap B(v,p)$. Thus \eqref{eq:heavygrowth} gives
+\[
+ \begin{aligned}
+ |(F^{+h_q})^{+1}\cap B(v,p)|
+ &\le C^d(h_q+2)^d\max\{s,p+h_q+4\}^6\\
+ &\le C^d(\sqrt d\,p)^{6+\gamma d}\le p^{d/4}.
+ \end{aligned}
+\]
+Applying Lemma~\ref{le:latevisits} with $L=\sqrt q$ bounds the probability of a visit on this interval by $Cq^{-9}$. Summing over $i$, we get that with probability at least $1-o(e^{-Bd})$ $\theta\le t_*$, $\dist(V_k,A)>5+e_k$ for $t_*<k\le S$.
+
+We also need to know where the last visit occurs. Apply \eqref{eq:concatenation1} to the first step after each deterministic cut $i-1$, $1\le i\le t^*+1$. Since $(n')^{2\epsilon}=o(\sqrt\ell)$, the first-jump law gives
+\[
+ \Pp_v\!\left(\max_{1\le i\le t^*+1}|V_i-V_{i-1}|>\sqrt\ell\right)
+ \le C(t^*+1)e^{-c(\log t^*)^2}
+ +(t^*+1)\exp\!\left[-\left(\frac{\sqrt\ell}{2a_d}\right)^d\right]
+ =o(e^{-Bd}).
+\]
+On the complementary event, since $v\in A^{+1}$, we have $\theta\ge q_0$. Since $V_{\theta+1}\notin A^{+\ell}$, the exit jump gives $\ell-\sqrt\ell<\dist(V_\theta,A)\le\ell$. In particular,
+\begin{equation}\label{eq:heavylastdistance}
+ q_0\le\theta\le t_*,\qquad
+ V_\theta\in\mathcal S:=\{y\in B(x,3s/2):\ell/2\le\dist(y,A)\le\ell\}.
+\end{equation}
+For $\theta<k\le t_*$, the definition of $\theta$ gives $\dist(V_k,A)>\ell>5+e_{k-\theta}$. Let $D$ be the event that $V$ satisfies \eqref{eq:heavywalkroute} and \eqref{eq:heavylastdistance}. We have proved $\Pp_v(D)\ge g$ with $g\ge e^{-Cd}$ uniformly in $v\in E$. Hence
+\begin{equation}\label{eq:heavysourceroute}
+ g|E|\le\sum_{t=q_0}^{t_*}\int_E\Pp_v(D,\theta=t)\,dv .
+\end{equation}
+
+We now relate the right-hand side to capacity. For $y\in\mathcal S$, put $\rho(y)=\dist(y,A)$. Choose a fine-grid point $z(y)$ within $1/4$ of a nearest foot of $y$ in $A$. Such a point belongs to $A^{+1}$, and
+\[
+ |z(y)-x|\le\tfrac14+\ell+\tfrac32s<2s,
+\]
+so it belongs to $\Gamma$. For a measurable choice, order the finite grid and take the first $z$ such that
+\[
+ \dist\bigl(y,A\cap\overline B(z,1/4)\bigr)=\dist(y,A).
+\]
+Write $p(z)=\Pp_z\bigl(\hat\Omega_{z,R}(A,B(x,3s))\bigr)$ for its escape probability.
+
+Fix a deterministic $t\in[q_0,t_*]$ and run $V$ through $t$. On $\{y=V_t\in\mathcal S\}$, start a second walk $Z$ at $z(y)$. Give it independent proposals for its first $n_y=\lceil\rho(y)^2\rceil$ steps, then use the same future proposals for $V$ and $Z$. Conditional on the source prefix, $z(y)$ and $n_y$ are fixed and $Z$ has the law of a fresh walk from $z(y)$.
+
+By Lemma~\ref{le:entrance}, with probability at least $e^{-Cd^4}\ell^{-a_*}$, the first $n_y$ endpoints of $Z$ stay in $B(y,\rho(y)-6)$, their search balls lie in $B(o,4R)^{-5}$, and $Z_{n_y}\in B(y,\rho(y)/3)$. Call this entrance event $\mathcal E$. Indeed, $\ell/2\le\rho(y)\le\ell$, \eqref{eq:room} gives the logarithmic lower bound in the lemma, and $|x-o|\le3R$, $s\le R/1000$ give the required outer clearance. 
+
+The positions $Z_{n_y}$ and $y$ differ by at most $\ell/3$. Apply \eqref{eq:concatenation2} to $V$ at the deterministic cut $t$, and to $Z$ at the cut $n_y$, with probability at least $1- Ce^{-c(\log\ell)^2}$,
+\begin{equation}\label{eq:heavygridcomparison}
+ \begin{aligned}
+ |V_{t+j}-Z_{n_y+j}|
+ \le\ell/3+2(t+j)^{3\epsilon}+2(n_y+j)^{3\epsilon}\le e_j\qquad(0\le j\le H-n_y).
+ \end{aligned}
+\end{equation}
+We call the event in \eqref{eq:heavygridcomparison} $\mathcal E'$.
+On the event $\mathcal E\cap\mathcal E'\cap \{D,\theta=t\}\cap\{V_t=y\}$, it is easy to chack that $\hat \Omega_{z,R}(A,B(x,3s))$ holds.
+We obtain
+\begin{equation}\label{eq:heavyfixedcut}
+ p_0\,\Pp_v(D,\theta=t)
+ \le \int_{\mathcal S}p(z(y))\,\Pp_v(V_t\in dy)+Ce^{-c(\log\ell)^2}.
+\end{equation}
+It remains to count how much volume is assigned to each $z$. If $\mathcal S_z=\{y\in\mathcal S:z(y)=z\}$, then $\mathcal S_z\subset\overline B(z,\ell+1/4)$. By translation invariance,
+\[
+ \int_E\Pp_v(V_t\in\mathcal S_z)\,dv
+ \le |\mathcal S_z|\le(4\ell)^d .
+\]
+Integrate \eqref{eq:heavyfixedcut}, sum over $t$, and use \eqref{eq:heavysourceroute}. This gives
+\[
+ gp_0|E|\le t_*(4\ell)^d\sum_{z\in\Gamma\cap A^{+1}}p(z)+t_*\eta|E|.
+\]
+The sum is $\widehat{\EscCap}(A)$. By \eqref{eq:room}, $t_*\eta\le gp_0/2$, so
+\begin{equation}\label{eq:gridlastexit}
+ gp_0|E|\le 2t_*(4\ell)^d\,\widehat{\EscCap}(A)
+ \le 512^d s^2\ell^d\,\widehat{\EscCap}(A).
+\end{equation}
+Substituting $t_*\le s^2$, $\ell=s^\gamma$, and the lower bounds for $g,p_0$ proves \eqref{eq:heavycapacityvolume}.
+\end{proof}
+
+\begin{proposition}\label{pr:heavy}
+For every admissible demon at radius $R$,
+\[
+ \Pp\!\left(
+ M_\eta(B(w,a))>a^6 \text{ for some }\eta\leq \tspend,
+ |w-o|\le3R/2, r\le a\le R
+\right)
+ \le e^{-3(\log R)^3}.
+\]
+\end{proposition}
+\begin{proof}
+Put $b=R/1000$, and take the large-ball family $\mathcal Q_{\rm l}$ of Section~\ref{sec:spatialbase} with lower radius $r$ and upper radius $b$. As in Section~\ref{sec:spatialbase}, a ball $\Lambda=B(x,s)$ is heavy at $\eta$ if $M_\eta(\Lambda)\ge e^{-C_0d}s^6$. Write $\tau_{\rm heavy}(\Lambda)$ for its first heavy time and put
+\[
+ \tau_{\rm heavy}=\min_{\Lambda\in\mathcal Q_{\rm l}}\tau_{\rm heavy}(\Lambda).
+\]
+
+Fix $\Lambda=B(x,s)\in\mathcal Q_{\rm l}$. For $n\ge1$, let $A$ be the history swept through
+\[
+ \tau_n=\tau_{\rm heavy}\wedge\tspend\wedge n.
+\]
+The stopped-mass bound \eqref{eq:basestoppedmass} and the covering argument of \eqref{eq:baselocalgrowth}, with lower radius $r\le s$, give the growth condition \eqref{eq:heavygrowth}. Hence the capacity--volume estimate \eqref{eq:heavycapacityvolume} gives
+\[
+ |A^{+1}\cap\Lambda|
+ \le e^{Cd^4}s^{\,2+\gamma(d+a_*)}\widehat{\EscCap}(A).
+\]
+
+By $\tau_n$ there have been at most $K=\lceil R^2(\log R)^3\rceil$ discoveries in $B(o,R)$. Since $H=2\lceil R^2/d\rceil$, we have $K/H\le Cd(\log R)^3$. Apply Proposition~\ref{pr:capacity}(2) and the Poisson discovery bound with $u=6(\log R)^3$. For this fixed ball, except with probability at most $e^{-4(\log R)^3}$, we have
+\begin{equation}\label{eq:heavycapupper}
+ \begin{aligned}
+ \widehat{\EscCap}(A)&\le e^{Cd\log(2d)}s^2(\log R)^4,\\
+ N_{\tau_n}(\Lambda)&\le(e-1)|A\cap\Lambda|+u .
+ \end{aligned}
+\end{equation}
+Here \eqref{eq:room} absorbs the prefactor in the exceptional probability of Proposition~\ref{pr:capacity}. Combining \eqref{eq:heavycapupper} with \eqref{eq:heavycapacityvolume} gives
+\[
+ \begin{aligned}
+ M_{\tau_n}(\Lambda)
+ \le e\,|A^{+1}\cap\Lambda|+u\le e^{Cd^4}s^{\,4+\gamma(d+a_*)}(\log R)^4+u
+ <e^{-C_0d}s^6 .
+ \end{aligned}
+\]
+The last inequality follows from $\gamma(d+a_*)<1/10$ in \eqref{eq:exponents} and the lower bound on $\log s$ in \eqref{eq:room}. Consequently,
+\[
+ \Pp\bigl(\tau_{\rm heavy}(\Lambda)\le\tau_n\bigr)
+ \le e^{-4(\log R)^3}.
+\]
+Letting $n\to\infty$ and summing over $\Lambda\in\mathcal Q_{\rm l}$, we obtain
+\[
+ \Pp\bigl(\tau_{\rm heavy}<\infty,\ \tau_{\rm heavy}\le\tspend\bigr)
+ \le |\mathcal Q_{\rm l}|e^{-4(\log R)^3}
+ \le e^{-3(\log R)^3},
+\]
+since $\log|\mathcal Q_{\rm l}|\le Cd\log(dR)$.
+
+It remains to pass to all balls in the statement. Suppose no ball in $\mathcal Q_{\rm l}$ becomes heavy through spend, and fix $|w-o|\le3R/2$ and $r\le a\le R$. If $a\le b/4$, choose a center of $\mathcal Q_{\rm l}$ within $s_0/50$ of $w$ and round $a+s_0/50$ up to the next radius. The resulting ball contains $B(w,a)$ and has radius at most $3a$, so its mass is at most $e^{-C_0d}(3a)^6\le a^6$. If $a>b/4$, cover $B(w,a)\subset B(o,5R/2)$ by $C^d$ balls of radius $b$ in $\mathcal Q_{\rm l}$. Their total mass is at most $C^de^{-C_0d}b^6\le a^6$ by the choice of $C_0$. This proves the proposition.
+\end{proof}
+
+\section{The windows inside a window}\label{sec:parent}
+Let $T>N$, and put
+\[
+ R=\left\lfloor\frac{\sqrt T}{10}\right\rfloor,\qquad r=\lceil R^\delta\rceil.
+\]
+Assume \Hone\ and \Htwo\ at all strictly earlier indices. By \eqref{eq:room}, $r\ge e^{2Ad}$ and $100r^2<T$, so \Htwo\ is available at radius $r$.
+
+\begin{proposition}\label{pr:parent}
+Under these assumptions, \Htwo\ holds at radius $R$.
+\end{proposition}
+
+\subsection{The probability that \texorpdfstring{$k$}{k} boxes are bad}\label{subsec:badboxes}
+Let $\mathcal E_R$ be the event that at every finite stage $\eta\le\tspend(R)$,
+\[
+ M_\eta(B(w,s))\le s^6
+ \qquad\text{for all } |w-o|\le 3R/2,\quad r\le s\le R.
+\]
+Proposition~\ref{pr:heavy} gives $\Pp(\mathcal E_R^c)\le e^{-3(\log R)^3}$.
+
+Cover $B(o,R+4r\lceil R^\epsilon\rceil)$ by child boxes $\Lambda=B(c,r)$ on a mesh of spacing $r/(C\sqrt d)$. Retain only centers within distance $r$ of this ball. Since $4r\lceil R^\epsilon\rceil+3r<R/d$, every doubled child box $B(c,2r)$ lies in $B(o,R+R/d)$. There are at most $(CdR)^{Cd}$ retained centers.
+
+\smallskip
+\noindent\textbf{The child demon.}
+Fix a child box $\Lambda=B(c,r)$ and put $\Lambda^+=B(c,4r)$. We construct a demon in $\Lambda^+$, called the \emph{child demon}. Its random seed consists of the parent demon's seed and the Poisson configuration in $B(o,4R)\setminus\Lambda^+$. These data are independent of the Poisson process in $\Lambda^+$. The two demons start at the same position and make one search at each step.
+
+Suppose the $j$-th search starts at $x_j$ and the parent demon chooses radius $L_j$. Let $a_j$ be the distance from $x_j$ to the nearest remaining point in $B(o,4R)\setminus\Lambda^+$, with $a_j=\infty$ if no such point remains. The child demon chooses radius $\min\{L_j,a_j\}$. If $x_j\in\Lambda^+$, both $L_j$ and $a_j$ are at least $\dist(x_j,(\Lambda^+)^c)$, as required in Section~\ref{sec:protected}.
+
+From $x_j$, grow a ball of radius at most $\min\{L_j,a_j\}$, inspecting only the unexplored part of $\Lambda^+$. If the ball encounters a point $w$, both demons discover and erase $w$, and the next search starts at $w$. If the ball reaches $\min\{L_j,a_j\}$ without encountering a point, the child demon records no discovery. When $a_j\le L_j$, the parent demon discovers the exterior point at distance $a_j$. When $L_j<a_j$, the parent demon makes no discovery and chooses its next position in $B(o,4R)^c$. In either case the child demon can determine the next parent position from its seed and the observations so far, and chooses that same position in $(\Lambda^+)^c$.
+
+Thus both searches reach the same radius $\rho_j$. The child demon records the center $x_j$, the radius $\rho_j$, and the point discovered in $\Lambda^+$, if any. The step adds
+\[
+\overline B(x_j,\rho_j)\cap\overline{\Lambda^+}
+\]
+to its history.
+
+
+
+Call $\Lambda$ \emph{bad} if its child demon fails \Htwo\ at radius $r$, or if its inner box receives its $\lceil r^2(\log r)^3\rceil$-th discovery at a finite time by $\tspend(R)$. In the latter case we say that the child has \emph{spent its budget}. All cores outside the bad family are called \emph{good}.
+
+\begin{proposition}[Disjoint regions]\label{pr:product}
+Let $D_1,\ldots,D_q$ be disjoint bounded open subsets of $B(o,4R)$. For each $i$, let $A_i$ be a Borel event determined by the recorded history of the demon in $D_i$. Let $p_i$ be the supremum of its probability over all admissible demons in $D_i$. Then every parent demon satisfies
+\[
+ \Pp\bigl(\text{the child demon in $D_i$ realizes $A_i$ for every $i$}\bigr)
+ \le \prod_{i=1}^q p_i .
+\]
+\end{proposition}
+\begin{proof}
+Let $\mathcal F_t$ be the sigma field generated by $V^{\demon}_u, u\leq t$. Let $M_i(t)$ be the supremum of the probability of $A_i$ over all admissible child demon given $\mathcal F_t$. Let
+\[
+ M(j)=\prod_{i=1}^q M_i(t).
+\]
+We claim that $M_i(t)$ is a supermartingale with respect to $(\mathcal F_j)$, and therefore $M(t)$ is also a supermartingale.
+
+The child demon can reproduce the next parent query by sampling the unseen configuration outside $D_i$ as part of its seed. Given the parent history, this configuration is independent of the unseen points in $D_i$. The resulting child history
+therefore has exactly its conditional law at time $t+1$. After that query, the child demon can choose a continuation whose probability of $A_i$ is within $\varepsilon$ of $M_i(t+1)$. This gives an admissible continuation from time $t$, so
+\[
+M_i(t)\ge \E[M_i(t+1)\mid\mathcal F_t]-\varepsilon.
+\]
+Letting $\varepsilon\downarrow0$, we get
+\[
+\E[M_i(t+1)\mid\mathcal F_t]\le M_i(t).
+\]
+Since $M_i(t)\ge\Pp(A_i\mid\mathcal F_t)\to\one_{A_i}$ almost surely. Fatou's lemma now gives
+\[
+\Pp\!\left(\cap_i A_i\right)
+\le\liminf_{t\to\infty}\E[M(t)]
+\le\E[M(0)]\le\prod_i p_i .\qedhere
+\]
+\end{proof}
+
+To treat child demons whose inner boxes have reached their spend time, put
+\[
+ k=\left\lceil20\delta^{-2}\log R\right\rceil,\qquad
+ m=\lceil40r^2\rceil,\qquad H=2\left\lceil R^2/d^2\right\rceil .
+\]
+
+\begin{lemma}[Escape from separated child boxes]\label{le:childescape}
+Fix at most $k$ child centers $c_1,\ldots,c_q$ at pairwise distance at least
+$r(\log R)^2$. Suppose that at a $R$-relaxed stopping time $t$ the parent demon visits $\bigcup_{i=1}^q B(c_i,2r)$. Conditionally on the history through $t$, the following event has probability at least an absolute constant $p>0$.
+\begin{enumerate}
+\item For every $m\le j\le H$, the parent demon lies outside
+$\bigcup_{i=1}^q B(c_i,2r)$.
+\item During the next $H$ queries, at least $H/2$ discoveries occur in $B(o,R)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $w=V_t^{\demon}$, and start a fresh ordinary walk $W$ from $w$. Since $t$ is $R$-relaxed and $H<T$, by Lemma~\ref{le:relaxedavoidance} gives, with $F=S_t\cap\overline B(w,3R/4)$,
+\begin{equation}\label{eq:childhistoryhit}
+ \Pp_w\bigl(W_j\in F\text{ for some }1\le j\le H\bigr)=o_d(1)
+\end{equation}
+uniformly over the histories at the selected time.
+
+Apply the coupling \eqref{it:testuniform} to this same fresh walk with $u=m$. We have $2H<T$, and \eqref{eq:room} gives the required lower bound on $\log m$. On one coupling with $Y_j=w+\sigma B_j$, with probability at least $1-Ce^{-c(\log m)^2}$,
+\begin{equation}\label{eq:childcomparison}
+ |W_j-Y_j|\le C\max\{m,j\}^{0.48}\qquad(0\le j\le H).
+\end{equation}
+By Lemma~\ref{le:childbrownian}, with absolute positive probability $Y$ stays within $R/2$ of $w$, lies at least $2R/d$ inside $B(o,R)$ throughout
+$[H/2,H]$, and satisfies
+\[
+ |Y_j-c_i|>2r+Cj^{0.48}
+ \qquad(1\le i\le q,\ m\le j\le H,\ j\in\mathbb Z).
+\]
+Since $CH^{0.48}<R/d$, on \eqref{eq:childcomparison} the fresh walk then stays in $B(w,2R/3)$, avoids every doubled child boxes $B(c_i,2r)$ in time $m,\ldots,H$, and lies in $B(o,R)$ in time $H/2,\ldots,H$. The lower bound is uniform in the history at $t$, proving the conditional assertion.
+\end{proof}
+
+\begin{lemma}[Several bad boxes]\label{le:severalbad}
+For any prescribed $k$ child cores $\Lambda_1,\ldots,\Lambda_k$ whose centers are pairwise at distance at least $r(\log R)^2$,
+\[
+ \Pp\bigl(\mathcal E_R\cap\{\Lambda_1,\ldots,\Lambda_k\text{ are all bad}\}\bigr)
+ \le \exp\!\left\{-\tfrac13 k(\log r)^2\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Put $h=\lceil k/2\rceil$. If all $k$ boxes are bad, then the child demons in some $h$ boxes fail \Htwo\ and scale $r$, or the child demons in some $h$ boxes satisfy \Htwo\ at scale $r$ and the time spent in each child box is at least $\lceil r^2(\log r)^3\rceil$.
+
+For any prescribed $h$ boxes of the first kind, we may apply Proposition~\ref{pr:product} and \Htwo\ at radius $r$ and get
+\begin{equation}\label{eq:childfailures}
+ \Pp\bigl(\text{all $h$ child demons fail \Htwo\ }\bigr)
+ \le e^{-h(\log r)^2}.
+\end{equation}
+
+Now fix $h$ boxes and consider their doubled boxes, and call their union $B$. Let $\mathcal F_B$ be event that they satisfy \Htwo\ at scale $r$ the time spent in each box is at least $\lceil r^2(\log r)^3\rceil$. Let 
+\[
+\begin{aligned}
+&\zeta_0=\inf \{t\ge 0, V^{\demon}_t\in B \text{ and $t$ is $R$-relaxed}\},\\
+&\zeta_{i}= \inf \{t\ge \zeta_{i-1}+m,V^{\demon}_t\in B \text{ and $t$ is $R$-relaxed}\}.
+\end{aligned}
+\]
+Suppose $\mathcal E_R$ occurs and all $h$ child demons satisfy \Htwo\ and spend at least $\lceil r^2(\log r)^3\rceil$ time. By \Htwo, at $\zeta_i$, whenever the spending times in the corresponding box is less than $\lceil r^2(\log r)^3\rceil/2$, it holds that $\zeta_{i+1}-\zeta_i\leq m+\lceil r^\epsilon\rceil+1$. Therefore, at least
+\begin{equation}\label{eq:childselections}
+ \frac{h\lceil r^2(\log r)^3\rceil/2}{m+\lceil r^\epsilon\rceil+1}
+ \ge c h(\log r)^3
+\end{equation}
+stopping times are less than $\tspend$.
+
+At each $\zeta_i$ the event in Lemma~\ref{le:childescape} occur holds with conditional probability is at least $p$. On the other hand, by $\tspend$ at most
+\begin{equation}\label{eq:childsuccesses}
+ 1+\frac{2\lceil R^2(\log R)^3\rceil}{H} \leq 2d^2(\log R)^3
+\end{equation}
+such events happen. If the parent demon never spends its budget, its total number of discoveries in $B(o,R)$ stays below the spending threshold, so the same bound applies.
+We have
+\begin{equation}\label{eq:childspent}
+ \Pp\left(\mathcal E_R\cap \mathcal F_B\right)
+ \leq \Pp (\mathrm{Bin}(ch(\log r)^3, p)\leq 2d^2(\log R)^3)
+ \le e^{-c h(\log r)^3}.
+\end{equation}
+Summing \eqref{eq:childfailures} and \eqref{eq:childspent} over the choices of $h$ boxes gives
+\[
+\Pp\bigl(\mathcal E_R\cap\{\Lambda_1,\ldots,\Lambda_k\text{ are all bad}\}\bigr)
+\leq 2^k\left(e^{-h(\log r)^2}+e^{-c h(\log r)^3}\right)
+\leq e^{-k(\log r)^2/3}.\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Visits to bad boxes]\label{cor:badvisits}
+Let $E_R$ be the number of times before $\tspend$ that the parent demon is in at least one bad box. Then
+\[
+ \Pp\bigl(\mathcal E_R\cap\{E_R>r^7\}\bigr)\le e^{-4(\log R)^3}.
+\]
+\end{corollary}
+\begin{proof}
+Summing Lemma~\ref{le:severalbad} over the choices of $k$ separated boxes, we have
+\[
+\Pp\bigl(\mathcal E_R\cap\{\text{some $k$ separated boxes are all bad}\}\bigr)
+ \le
+ \exp\!\left\{Cdk\log(dR)-\tfrac13 k(\log r)^2\right\}
+ \le e^{-4(\log R)^3}.
+\]
+The last inequality follows from $\log r\ge\delta\log R$, the choice of $k$, and \eqref{eq:room}.
+
+Color the mesh so that centers of the same color are separated by at least $r(\log R)^2$. At most $(C\sqrt d\,(\log R)^2)^d$ colors suffice. With probability at least $1-e^{-4(\log R)^3}$, each color contains fewer than $k$ bad cores. On $\mathcal E_R$, for every $c$,
+\[
+ N_\eta(B(c,r))\le M_\eta(B(c,r))\le r^6,
+ \qquad(\eta\le\tspend(R)).
+\]
+Consequently,
+\[
+ E_R\le 1+k(C\sqrt d\,(\log R)^2)^d r^6\le r^7.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{Relaxed times in a parent window}\label{subsec:parentrelaxation}
+
+\begin{proof}[Proof of Proposition~\ref{pr:parent}]
+Define the set of times
+\[
+\mathcal S:=\{s<\tspend(R):V_s^{\demon}\in\Lambda
+\text{ for some bad child box }\Lambda\}.
+\]
+By Proposition~\ref{pr:heavy} and Corollary~\ref{cor:badvisits},
+\[
+\Pp\bigl(\mathcal E_R^c\cup\{|\mathcal S|>r^7\}\bigr)
+\le e^{-3(\log R)^3}+e^{-4(\log R)^3}
+\le e^{-(\log R)^2}.
+\]
+In what follows we assume that $\mathcal E_R$ holds and $|\mathcal S|\le r^7$. Write $\mathcal R_R$ for the set of $R$-relaxed times.
+	
+Fix $u$ such that
+\[
+V_u^{\demon}\in B(o,R),\qquad
+u+\lceil R^\epsilon\rceil\le\tspend(R).
+\]
+A search from $w\in B(o,R+R/d)$ cannot reach radius $4r$, since it would sweep $B(w,r)$, whose volume exceeds $r^6$, contrary to $\mathcal E_R$. Since $4r\lceil R^\epsilon\rceil<R/d$, each of the next $\lceil R^\epsilon\rceil$ steps discovers a point in $B(o,R+4r\lceil R^\epsilon\rceil)$ and has length at most $4r$.
+	
+Observe that for every $s\notin\mathcal S$ with
+\[
+u\le s\le u+\lceil R^\epsilon\rceil-\lceil r^\epsilon\rceil,
+\]
+$V_s^{\demon}$ belongs to a good child box. By \Htwo\ at radius $r$, we have
+\begin{equation}
+\bigl|(s,s+\lceil r^\epsilon\rceil]\cap\mathcal R_r\bigr|
+\ge \tfrac9{10}\lceil r^\epsilon\rceil+1.
+\end{equation}
+On $\mathcal E_R^c$, all these times are $R$-relaxed. Therefore, we have
+\begin{equation}\label{eq:goodchildinterval}
+\bigl|(s,s+\lceil r^\epsilon\rceil]\cap\mathcal R_R\bigr|
+\ge \tfrac9{10}\lceil r^\epsilon\rceil+1.
+\end{equation}
+	
+Define a sequence of times by
+\[
+s_1=\min\{s\ge u:s\notin\mathcal S\},
+\qquad
+s_{i+1}=\min\{s\ge s_i+\lceil r^\epsilon\rceil:
+s\notin\mathcal S\}.
+\]
+Let $J$ be the last index for which $s_J+\lceil r^\epsilon\rceil\le u+\lceil R^\epsilon\rceil$, and put
+\[
+I=(u,u+\lceil R^\epsilon\rceil]\cap\mathbb Z,\qquad
+I_i=(s_i,s_i+\lceil r^\epsilon\rceil]\cap\mathbb Z.
+\]
+The intervals $I_i$, $1\le i\le J$, are disjoint and by
+\eqref{eq:goodchildinterval},
+\[
+|I_i\setminus\mathcal R_R|
+\le \tfrac1{10}\lceil r^\epsilon\rceil-1.
+\]	
+Observe that every $j\in I$ belongs to one of the intervals $I_i$,unless $j-1\in\mathcal S$ or $j>u+\lceil R^\epsilon\rceil-\lceil r^\epsilon\rceil$. Consequently,
+\[
+|I\setminus\mathcal R_R|\le |\mathcal S|+\lceil r^\epsilon\rceil
+		+\sum_{i=1}^J|I_i\setminus\mathcal R_R|\\
+		\le r^7+\lceil r^\epsilon\rceil
+		+J\left(\tfrac1{10}\lceil r^\epsilon\rceil-1\right)\\
+		\le \tfrac1{10}\lceil R^\epsilon\rceil-1,
+\]
+where in the last inequality we used that
+\[
+\lceil R^\epsilon\rceil-r^7-\lceil r^\epsilon\rceil
+\le J\lceil r^\epsilon\rceil
+\le\lceil R^\epsilon\rceil
+\]
+	and hence $J\gg r^7+\lceil r^\epsilon\rceil$. This proves \Htwo.
+\end{proof}
+
+\smallskip
+\noindent\textbf{Closing the induction.}
+Propositions~\ref{pr:base} and~\ref{prop:basewindows} give the initial range through $N$. For $T>N$, Corollary~\ref{cor:currentreturn} gives \Hone\ and Proposition~\ref{pr:parent} gives \Htwo, both under the strictly earlier hypotheses. Strong induction proves the two assertions at every required index. Taking $T=100R^2$ gives \Htwo\ at each integer radius $R\ge e^{2Ad}$.
+
+\section{One motion for all observation times}\label{sec:infinite}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Propositions~\ref{pr:base} and~\ref{prop:basewindows} give the initial range through $N$. For $T>N$, Corollary~\ref{cor:currentreturn} gives \Hone\ and Proposition~\ref{pr:parent} gives \Htwo, both under the strictly earlier hypotheses. Induction then proves the two assertions at every required index.
+
+For dyadic $T\ge N$ put $\sigma_T=\beta_T/\sqrt d$. It follows from the proof of Lemma~\ref{le:test} that $(\sigma_T)$ is a Cauchy sequence whose limit $\sigma_d$ lies in $[1/10,2/5]$. Moreover, by Proposition~\ref{pr:base},
+\[
+\sqrt d\,\sigma_d
+=\beta_N+O(N^{2\epsilon-1/2})
+=a_d\left(\sqrt{\Gamma(1+2/d)}+O(e^{-cd})\right),
+\]
+which proves \eqref{eq:cal}.
+	
+We now apply Lemma~\ref{le:test}. By \eqref{it:testuniform}, there is one coupling of $W$ and a standard Brownian motion $B$ such that for every $2\le n\le T/4$,
+\[
+\Pp\left(\max_{j\le n}|W_j-\sigma_T B_j|>Ca_dn^{0.48}\right)
+\le Ce^{-c\log^2(2n)}.
+\]
+Here for $n\le N$ we used Lemma~\ref{le:basehorizon}, as in the proof of Lemma~\ref{le:test}, and $|\beta_T-\beta_N|\le CN^{2\epsilon-1/2}$. By tightness of the Brownian law, taking a subsequential weak limit as $T\to\infty$ and using
+$\sigma_T\to\sigma_d$ gives \eqref{eq:main} by the Portmanteau theorem.
+\end{proof}
+
+
+\appendix
+\section{Brownian estimates for Sections~\ref{sec:spatialbase}, \ref{sec:heavy} and~\ref{sec:parent}}\label{app:basebrownian}
+Let $Y_t=v+\sigma\widetilde B_t$, where $\widetilde B$ is standard Brownian motion and $\sigma\in[0.1,0.4]$. Put $b=R/1000$ and $t_*=\lfloor s^2/(4096d)\rfloor$. For the small-ball estimate and the application in Section~\ref{sec:spatialbase}, we take the parameters of Proposition~\ref{pr:basenoheavy}, $\Lambda=B(x,s)\in\mathcal Q$, $v\in B(x,s+3a_d+3)$ and $\sigma=\beta_N/\sqrt d$. The event $\mathcal B_{m,H}$ is defined in \eqref{eq:basebrownianroute}. For the grid last exit in Subsection~\ref{subsec:gridlastexit} we use Lemma~\ref{le:gridbrownianroute}. Lemma~\ref{le:childbrownian} gives the Brownian estimate used in the proof of Lemma~\ref{le:childescape}.
+
+For $j\ge s^{5/2}$ we have $2s+j^{2/5}\le3j^{2/5}$. The Gaussian density gives, uniformly in $v$,
+\begin{equation}\label{eq:basegaussiandensity}
+ \Pp_v\bigl(|Y_j-x|\le2s+j^{2/5}\bigr)
+ \le \left(\frac{Cj^{-1/10}}{\sqrt d}\right)^d .
+\end{equation}
+Since $s\ge e^{hd}$, summing over the integer times gives
+\begin{equation}\label{eq:basegaussiantail}
+ \sum_{j\ge s^{5/2}}\Pp_v\bigl(|Y_j-x|\le2s+j^{2/5}\bigr)
+ \le e^{-chd^2}.
+\end{equation}
+
+\subsection{Small balls}\label{subsec:basesmall}
+\begin{lemma}\label{le:basesmallescape}
+For $\Lambda=B(x,s)\in\mathcal Q_{\rm s}$, take
+\[
+ m=\lceil40s^2\rceil,\qquad H=2\lceil R^2/d^2\rceil .
+\]
+Then
+\[
+ \inf_{v\in B(x,s+3a_d+3)}\Pp_v(\mathcal B_{m,H})\ge c .
+\]
+\end{lemma}
+\begin{proof}
+Fix $v\in B(x,s+3a_d+3)$ and put $q=H/2$. Then $H+t_*\le3q$, $|v-o|\le R+5R/d$, and
+\begin{equation}\label{eq:baseinward}
+ \Pp_v\!\left(\max_{t\le H+t_*}|Y_t-o|<2R,\ 
+ \max_{q\le t\le H+t_*}|Y_t-o|\le R-2R/d\right)\ge c .
+\end{equation}
+For $|v-o|\ge R/2$, decompose $Y_t-v$ into its radial coordinate $\xi_t$ and perpendicular component $\eta_t$. With probability at least $3/4$,
+\[
+ \max_{t\le H+t_*}|\eta_t|\le CR/\sqrt d .
+\]
+Independently, by one-dimensional Brownian scaling, with probability bounded below in $d$,
+\[
+ \max_{t\le H+t_*}|\xi_t|\le3\lambda R/d,\qquad
+ -2\lambda R/d\le\xi_t\le-\lambda R/d\quad(q\le t\le H+t_*).
+\]
+Take $\lambda>10+C^2$ and use $|Y_t-o|^2=(|v-o|+\xi_t)^2+|\eta_t|^2$. For $|v-o|<R/2$, \eqref{eq:baseinward} follows directly from the Brownian maximal inequality.
+
+It remains to impose the two conditions at $x$ in \eqref{eq:basebrownianroute}. First,
+\[
+ \Pp_v\!\left(\max_{t\le t_*}|Y_t-v|>s/4\right)\le e^{-cd},
+ \qquad |v-x|\le s+3a_d+3.
+\]
+Second, condition on $Y_m$. By the Gaussian density and the Brownian hitting formula,
+\[
+ \begin{aligned}
+ \Pp_v\bigl(Y_t\in B(x,4s)\text{ for some }t\ge m\bigr)
+ &\le \Pp_v(|Y_m-x|\le8s)+2^{-(d-2)}\\
+ &\le (C/\sqrt d)^d+2^{-(d-2)}.
+ \end{aligned}
+\]
+Subtract these errors from \eqref{eq:baseinward}. Since $B(o,2R)\subset \overline B(o,3R)$, this proves the lemma.
+\end{proof}
+
+\subsection{Large balls}\label{subsec:baselarge}
+\begin{lemma}\label{le:baselargeescape}
+Let $|x-o|\le3R$, $s_0\le s\le b$, $v\in B(x,s+3a_d+3)$ and $\sigma\in[0.1,0.4]$. Put
+\[
+ m=\lceil40s^2/d\rceil,\qquad H=2\lceil R^2/d\rceil,\qquad S=H+t_*.
+\]
+For an absolute $B<\infty$ chosen before $A$, the Brownian motion satisfies the following bounds simultaneously at integer times with probability at least $e^{-Bd}$.
+\begin{equation}\label{eq:largeroute}
+ \begin{aligned}
+ |Y_k-x|&\le5s/4 &&(0\le k\le t_*),\\
+ |Y_k-o|&\le3R+b/4 &&(t_*<k\le S),\\
+ |Y_k-x|&\ge7s &&(\lfloor m/2\rfloor\le k\le S),\\
+ |Y_k-o|&\le3R/4 &&(\lfloor2H/5\rfloor\le k\le S).
+ \end{aligned}
+\end{equation}
+In particular, $\Pp_v(\mathcal B_{m,H})\ge e^{-Bd}$ for every large monitor in Section~\ref{sec:spatialbase}.
+\end{lemma}
+\begin{proof}
+For a piecewise linear path $\ell$ starting at $v$, we use
+\begin{equation}\label{eq:basetube}
+ \Pp_v\!\left(\sup_{t\le T}|Y_t-\ell(t)|\le w\right)
+ \ge \exp\!\left[-C\left(d+\frac{d^2T}{w^2}
+                +\int_0^T|\ell'(t)|^2\,dt\right)\right].
+\end{equation}
+For the centered tube, keep each coordinate within $w/\sqrt d$ and use Brownian scaling. Translation by $\ell-v$ costs the energy term by the Gaussian change of measure and symmetry of the centered tube.
+
+First suppose $(M+4)s\le b/8$, where $M$ will be fixed below. Take a tube of width $s/8$ about a path from $v$ to $x$ by $t_*$, then to distance $(M+1)s$ from $x$ by $\lfloor m/2\rfloor$. Through $t_*$ the tube is contained in $\overline B(x,5s/4)$ since $3a_d+3\le s/8$ for sufficiently large $d$. The next segment of the tube lies in $\overline B(o,3R+b/8)$. By \eqref{eq:basetube} the event has probability at least $e^{-C(M+4)^2d}$, and its endpoint $z$ satisfies $|z-x|\ge Ms$.
+
+Conditional on $z$, take a tube of width $b/8$ from $z$ to $o$ by $\lfloor2H/5\rfloor$, then hold its center at $o$ through $S$. Its conditional probability is at least $e^{-Cd}$, with $C$ independent of $M$, and
+\[
+ [z,o]^{+b/8}\subset\overline B(o,3R+b/4).
+\]
+From the same $z$, the probability of ever entering $B(x,7s)$ is at most $(7/M)^{d-2}$. Choose $M$ so that this is at most $\tfrac12 e^{-Cd}$. The conditional probability of the inward tube together with avoidance of $B(x,7s)$ is then at least $\tfrac12e^{-Cd}$. Multiplying by the probability of the first tube gives the required bound.
+
+Now suppose $(M+4)s>b/8$. Then $R/s$ is bounded by an absolute constant. Choose $y\in B(o,R/2)$ with $|y-x|\ge R/4$. Take a tube of width $s/8$ about the path from $v$ to $x$ by $t_*$, then to $y$ by $\lfloor m/2\rfloor$, with center fixed at $y$ through $S$. The first segment again lies in $\overline B(x,5s/4)$ and the rest of the tube lies in $\overline B(o,3R+b/8)$. From $\lfloor m/2\rfloor$ onward it lies inside $B(o,3R/4)$ and outside $B(x,7s)$ since $s\le R/1000$. Estimate \eqref{eq:basetube} gives probability at least $e^{-Bd}$ in this case as well.
+\end{proof}
+
+\subsection{The Brownian route for the grid last exit}\label{subsec:gridbrownian}
+\begin{lemma}\label{le:gridbrownianroute}
+Take the parameters of Subsection~\ref{subsec:gridlastexit}, $v\in B(x,s)$ and $\sigma\in[0.1,0.4]$. With probability at least $e^{-Cd}$, the bounds in \eqref{eq:largeroute} hold and
+\[
+ \begin{aligned}
+ |Y_k-x|&>5s+k^{0.49} &&(\lfloor m/2\rfloor\le k\le S),\\
+ |Y_k-Y_{k-1}|&\le b/2 &&(1\le k\le S)
+ \end{aligned}
+\]
+at all indicated integer times.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:room}, $s\ge s_0$, so Lemma~\ref{le:baselargeescape} gives \eqref{eq:largeroute} with probability at least $e^{-Bd}$. If $k^{0.49}\le s$, the clearance $7s$ suffices. For the other times, a failure of the required clearance implies $|Y_k-x|\le6k^{0.49}$. Uniformly in $v$ and $\sigma$, the Gaussian density gives
+\[
+ \Pp_v(|Y_k-x|\le6k^{0.49})
+ \le\left(\frac{Ck^{-0.01}}{\sqrt d}\right)^d .
+\]
+Summing over the integers $k\ge t_*$ costs $o(e^{-Bd})$ by \eqref{eq:room}. Finally, the Gaussian increment bound gives
+\[
+ \Pp_v\!\left(\max_{1\le k\le S}|Y_k-Y_{k-1}|>b/2\right)
+ \le S\,2^{d/2}e^{-cb^2}=o(e^{-Bd}).
+\]
+Subtracting the two exceptional probabilities proves the lemma.
+\end{proof}
+
+\subsection{Brownian escape from separated child boxes}\label{subsec:childbrownian}
+
+\begin{lemma}\label{le:childbrownian}
+Take $R,r,k,m,H$ as in Section~\ref{sec:parent}, and let $c_1,\ldots,c_q$, $1\le q\le k$, satisfy
+\[
+ |c_i-c_{i'}|\ge r(\log R)^2\qquad(i\ne i').
+\]
+Suppose that $|w-o|\le R+R/d$ and $w\in B(c_1,2r)$. Let $Y_t=w+\sigma B_t$, where $B$ is standard Brownian motion in $\R^d$ and $1/10\le\sigma\le2/5$. For the absolute constant $C$ in the coupling \eqref{it:testuniform} of Lemma~\ref{le:test}, there is an absolute positive probability that all three bounds below hold simultaneously.
+\[
+ \begin{aligned}
+ |Y_t-w|&<R/2 &&(0\le t\le H),\\
+ |Y_t-o|&\le R-2R/d &&(H/2\le t\le H),\\
+ |Y_j-c_i|&>2r+Cj^{12/25}
+    &&(1\le i\le q,\ m\le j\le H,\ j\in\mathbb Z).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+We first impose the two conditions on $[0,H]$ and $[H/2,H]$. If $|w-o|\le R/2$, the Brownian maximal inequality gives
+\[
+ \Pp\!\left(\sup_{t\le H}|Y_t-w|\ge R/3\right)\le CdH/R^2\le C/d.
+\]
+On the complementary event both conditions hold for sufficiently large $d$.
+
+Suppose now that $|w-o|>R/2$. Decompose $Y_t-w$ into its coordinate $\xi_t$ in the direction $(w-o)/|w-o|$ and its perpendicular component $\eta_t$. These processes are independent. By the maximal inequality, for some absolute $A$,
+\[
+ \Pp\!\left(\sup_{t\le H}|\eta_t|\le AR/\sqrt d\right)\ge\tfrac34.
+\]
+Fix $\lambda>A^2+10$. Since $\sigma\sqrt{H/2}$ lies between two absolute multiples of $R/d$, one-dimensional Brownian scaling gives an absolute positive probability that
+\[
+ \sup_{t\le H}|\xi_t|\le3\lambda R/d,\qquad
+ -2\lambda R/d\le\xi_t\le-\lambda R/d
+ \quad(H/2\le t\le H).
+\]
+Indeed, in units of $H/2$ in time and $R/d$ in space, require the radial coordinate to stay within $\lambda/4$ of the path that moves linearly from $0$ to $-3\lambda/2$ by time one and then remains there until time two. The scaled diffusion coefficient ranges over a compact subinterval of $(0,\infty)$, so the probability of this tube has a positive lower bound.
+
+On the intersection of the radial and perpendicular events, $\sup_{t\le H}|Y_t-w|<R/2$ for sufficiently large $d$. For $H/2\le t\le H$, the radial coordinate $|w-o|+\xi_t$ is positive and
+\[
+ \begin{aligned}
+ |Y_t-o|^2
+ &=(|w-o|+\xi_t)^2+|\eta_t|^2\\
+ &\le\left(R-(\lambda-1)R/d\right)^2+A^2R^2/d
+ \le (R-2R/d)^2 .
+ \end{aligned}
+\]
+This proves the absolute lower bound for the first two conditions.
+
+It remains to exclude visits to the enlarged cores. For the starting core, the Gaussian density at $m=\lceil40r^2\rceil$ gives
+\[
+ \Pp\bigl(|Y_m-c_1|\le8r\bigr)\le(C/\sqrt d)^d .
+\]
+From a point at distance at least $8r$ from $c_1$, the Brownian probability of ever hitting $\overline B(c_1,4r)$ is at most $2^{-(d-2)}$. Thus
+\[
+ \Pp\bigl(Y_t\in\overline B(c_1,4r)\text{ for some }t\ge m\bigr)
+ \le(C/\sqrt d)^d+2^{-(d-2)} .
+\]
+For $i\ne1$ we have $|w-c_i|\ge r(\log R)^2-2r$. The same hitting formula gives
+\[
+ \sum_{i=2}^q\Pp\bigl(Y_t\in\overline B(c_i,4r)\text{ for some }t\ge0\bigr)
+ \le k\left(\frac{8}{(\log R)^2}\right)^{d-2}.
+\]
+
+Finally, at each integer $j\ge m$ the Gaussian density gives, uniformly in $i$,
+\[
+ \Pp\bigl(|Y_j-c_i|\le2Cj^{12/25}\bigr)
+ \le \left(\frac{C'}{\sqrt d}\right)^d j^{-d/50}.
+\]
+Summing over the centers and times costs at most
+\[
+ k\left(\frac{C'}{\sqrt d}\right)^d\sum_{j\ge m} j^{-d/50}=o_d(1).
+\]
+Indeed, $m\ge40r^2$, $\log r\ge\delta\log R$, and $k=\lceil20\delta^{-2}\log R\rceil$. By \eqref{eq:room}, this bound and the two fixed-radius hitting bounds tend to zero uniformly in $T>N$. Since $2r+Cj^{12/25}\le\max\{4r,2Cj^{12/25}\}$, these estimates cover every failure of the third condition. Subtracting their sum from the probability of the first two conditions proves the lemma.
+\end{proof}
+
+\section{Brownian coupling of rotation-invariant sums}\label{app:radialcoupling}
+
+\begin{lemma}\label{le:radialcoupling}
+Let $X_1,\ldots,X_k$, $k\ge1$, be independent copies of a random vector in $\R^d$ whose law is invariant under orthogonal transformations and whose second moment is finite. Put
+\[
+ S_j=\sum_{i=1}^j X_i,\qquad v^2=\frac1d\E|X_1|^2,\qquad
+ \|X_1\|_q=(\E|X_1|^q)^{1/q},
+\]
+where $v\ge0$. There is one coupling of $X_1,\ldots,X_k$ and a standard Brownian motion $B$ such that, for every $p\ge 2\vee 2\log(2k)$ with $\|X_1\|_{2p}<\infty$,
+\[
+ \Pp\!\left(\max_{j\le k}|S_j-vB_j|
+       >Ck^{1/4}p^{3/2}\|X_1\|_{2p}\right)\le Ce^{-p}.
+\]
+The constant $C$ is absolute.
+\end{lemma}
+\begin{proof}
+Put $\mu=\E|X_1|^2$. The case $\mu=0$ is immediate. Let $G$ be Brownian motion with covariance $tI_d/d$, and take independent radii $R_1,\ldots,R_k$ with law $|X_1|$, independently of $G$. Set $T_0=0$ and
+\[
+ T_i=\inf\{t\ge T_{i-1}:|G_t-G_{T_{i-1}}|=R_i\}.
+\]
+By rotation invariance and the strong Markov property the exit displacements are independent with law $X_1$. We may therefore take
+\[
+ S_j=G_{T_j},\qquad B_t=\sqrt{d/\mu}\,G_{\mu t},\qquad vB_j=G_{j\mu}.
+\]
+
+Let $\tau$ be the exit time from the unit ball. Stopping $|G_t|^2-t$ gives
+\[
+ \E_x\tau=1-|x|^2,\qquad
+ \sup_{|x|<1}\Pp_x(\tau>2)\le\tfrac12 .
+\]
+Iteration gives $\|\tau\|_p\le Cp$ when started at zero. By Brownian scaling, the holding times $H_i=T_i-T_{i-1}$ are independent and satisfy
+\[
+ \E H_i=\mu,\qquad
+ \|H_i\|_p\le Cp\|X_1\|_{2p}^2.
+\]
+Doob's inequality and symmetrization give
+\[
+ \left\|\max_{j\le k}|T_j-j\mu|\right\|_p
+ \le C\sqrt{kp}\,\|H_1-\mu\|_p
+ \le C\sqrt{k}\,p^{3/2}\|X_1\|_{2p}^2.
+\]
+Choose $h$ equal to $e$ times the last bound. Except with probability $e^{-p}$, every $T_j$ lies within $h$ of $j\mu$.
+
+On each deterministic interval $[j\mu-h,j\mu+h]\cap[0,\infty)$ the Brownian maximal inequality bounds the $L^p$ norm of the oscillation of $G$ by $C\sqrt{hp}$. Taking the maximum over $1\le j\le k$ costs at most $k^{1/p}\le e$. Thus, except with probability $2e^{-p}$,
+\[
+ \max_{j\le k}|G_{T_j}-G_{j\mu}|
+ \le C\sqrt{hp}\le Ck^{1/4}p^{5/4}\|X_1\|_{2p}.
+\]
+The coupling was chosen before $p$.
+\end{proof}
+
+\bibliographystyle{alphaabbr}
+\bibliography{poisson_greedy_walk}
+\end{document}

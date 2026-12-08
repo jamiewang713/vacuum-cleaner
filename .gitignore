@@ -1,0 +1,16 @@
+.lake/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv
+*.olean
+*.ilean
+*.trace
+*.tmp
+*.swp
+.DS_Store

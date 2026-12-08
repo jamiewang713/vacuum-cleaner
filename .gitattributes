@@ -1,0 +1,9 @@
+*.lean text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+lean-toolchain text eol=lf
+*.tex -text
+*.bib -text
+*.md text eol=lf
+*.pdf binary
+*.bst -text

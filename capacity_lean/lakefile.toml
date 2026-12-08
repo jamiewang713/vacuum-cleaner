@@ -1,0 +1,15 @@
+name = "poissonGreedyPaper"
+version = "0.1.0"
+defaultTargets = ["Paper62"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "vacuumCapacity"
+path = "vacuumCapacity"
+
+[[lean_lib]]
+name = "Paper62"
+roots = ["Paper62"]
+globs = ["Capacity", "Paper62"]
